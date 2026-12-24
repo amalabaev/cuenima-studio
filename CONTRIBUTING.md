@@ -19,6 +19,10 @@ The Studio allowlist is in `studio/SHA256SUMS.txt`. To include a new source, rev
 
 The standalone Core is a snapshot. When changing its implementation, keep the two copies of `cuenima_core/`, examples and tests in sync. The Studio production code runs separately.
 
+## Python distribution
+
+From a reviewed checkout, run `python -IBS packaging/test_launcher.py`, then `python -IBS packaging/prepare.py` and `python -m build --outdir dist packaging`. The preparation step reads the Git index for the kit and uses the packaging README and demo links from disk. It omits the listening and video gallery. The generated kit contains editable sources and their licenses. The distribution includes those sources in both the wheel and the source archive. See [the publishing workflow](.github/workflows/publish-pypi.yml) for tests and pinned build tools.
+
 ## Rights in contributions
 
 Contribute only material you are entitled to share under the [terms of the affected files](LICENSING.md). Include the origin, version and license of each third-party component. Do not contribute personal recordings, model prompts or credentials. Keep GPL importer changes with their source and change notices.

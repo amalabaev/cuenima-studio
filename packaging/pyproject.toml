@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cuenima-studio"
+version = "0.2.0a2"
+description = "Direct French and English dialogue locally, export lip sync and create paper animation in Blender"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Cuenima contributors" }]
+license-files = ["LICENSE", "NOTICE", "LICENSING.md", "LICENSES/*"]
+keywords = ["animation", "dialogue", "blender", "lip-sync", "qwen3-tts"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+  "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+
+[project.urls]
+Homepage = "https://github.com/amalabaev/cuenima-studio"
+Documentation = "https://github.com/amalabaev/cuenima-studio/blob/main/docs/STUDIO.md"
+Demo = "https://amalabaev.github.io/cuenima-studio/reel/"
+Issues = "https://github.com/amalabaev/cuenima-studio/issues"
+Licensing = "https://github.com/amalabaev/cuenima-studio/blob/main/LICENSING.md"
+
+[project.scripts]
+cuenima-studio = "cuenima_studio.__main__:main"
+
+[tool.setuptools]
+packages = ["cuenima_studio"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+cuenima_studio = ["kit.zip", "kit.sha256"]

@@ -1,0 +1,79 @@
+name: Publish to PyPI
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact package version to publish
+        required: true
+        type: string
+      publish:
+        description: Publish the verified distributions to PyPI
+        type: boolean
+        required: true
+        default: false
+
+permissions: {}
+
+jobs:
+  build:
+    if: github.repository == 'amalabaev/cuenima-studio' && github.ref == 'refs/heads/main' && github.actor == 'amalabaev' && inputs.version == '0.2.0a2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install build tools
+        run: >-
+          python -m pip install --only-binary=:all:
+          build==1.6.1 twine==7.0.0 setuptools==84.2.1 wheel==0.48.0
+      - name: Verify the source kit and prepare the Python package
+        run: |
+          python -IBS -X utf8 tools/studio_manifest.py
+          python -IBS -X utf8 packaging/test_launcher.py
+          python -IBS -X utf8 packaging/prepare.py
+      - name: Build a source release and a wheel from it
+        run: |
+          python -m build --no-isolation --outdir dist packaging
+          python -m twine check --strict dist/*
+          test "$(ls -1 dist | wc -l)" -eq 2
+          test -f dist/cuenima_studio-0.2.0a2.tar.gz
+          test -f dist/cuenima_studio-0.2.0a2-py3-none-any.whl
+          test -z "$(find dist -type f -size +99999999c -print)"
+          sha256sum dist/*
+      - name: Check the installed wheel outside the checkout
+        run: |
+          python -m pip install --no-index --no-deps dist/*.whl
+          cd "$RUNNER_TEMP"
+          cuenima-studio --version
+          cuenima-studio init "Test studio é"
+          cuenima-studio check --workspace "Test studio é"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-distributions
+          path: dist/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+  publish:
+    if: inputs.publish
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/cuenima-studio/0.2.0a2/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: python-distributions
+          path: dist/
+      - name: Publish using the project’s trusted publisher
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

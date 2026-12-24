@@ -16,6 +16,16 @@ Choose a language per line. Compare four readings of a short reaction, or retake
 
 **[Watch 42 seconds](https://amalabaev.github.io/cuenima-studio/#film)** · [Hear the untreated voice](demo/audio/base.wav) · [Smile](demo/audio/smile.wav) · [Fragile](demo/audio/fragile.wav) · [See the recording notes](demo/README.md)
 
+## Install with pip
+
+On Windows 11 with 64-bit Python 3.11, choose a new or empty workspace. Install [Studio from PyPI](https://pypi.org/project/cuenima-studio/), extract the kit and check it without downloading models. Then open `Cuenima\Start.cmd`. The [offline demo archive](https://github.com/amalabaev/cuenima-studio/releases/download/v0.2.0-alpha.2/cuenima-studio-demos-0.2.0-alpha.2.zip) is separate.
+
+```powershell
+py -3.11 -m pip install "cuenima-studio==0.2.0a2"
+py -3.11 -m cuenima_studio init .\Cuenima
+py -3.11 -m cuenima_studio check --workspace .\Cuenima
+```
+
 ## First minute
 
 1. Extract the project. Open [demo/index.html](demo/index.html) **locally** in a browser for 16 audio clips. No account, installation or microphone needed. On GitHub, download the archive first.
