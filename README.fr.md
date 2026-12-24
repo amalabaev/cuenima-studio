@@ -4,6 +4,8 @@
 
 **« C’est toi qui as fait ça ? »** Selon la voix, on peut entendre une accusation, un compliment ou une blague. Fais varier l’intention au milieu d’une phrase, écoute comment le partenaire lui répond, puis exporte les pistes séparées, les sous-titres et les mouvements de bouche vers une scène Blender modifiable.
 
+**[Participer au casting à l’aveugle](https://cuenima-casting.amalabaev.chatgpt.site/?lang=fr)** · Quelle prise choisirais-tu pour ton animation ? Écoute trois répliques en anglais, traduites à l’écran, puis découvre comment les prises ont été réalisées. Aucun compte requis. L’envoi des votes et du commentaire est facultatif.
+
 **[Essayer Core 0.2 dans Studio](docs/CORE-STUDIO.fr.md)** · [Répliques courtes](studio/Exemple-Core-Reactions.json) · [Scène anglaise](studio/Exemple-Core-EN.json) · [Dialogue bilingue](studio/Exemple-Core-Mixte.json)
 
 Choisis la langue de chaque réplique. Compare quatre lectures d’une réaction courte ou rejoue le passage de l’ironie à la gêne. Le modèle de calage anglais facultatif place les bouches sur la voix enregistrée. L’éditeur signale les repères qui restent estimés. Cinq voix anglaises de synthèse sont disponibles. La maquette CPU reste en français.

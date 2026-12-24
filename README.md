@@ -4,6 +4,8 @@
 
 **Can you make the same sentence sound like a joke, a question or an accusation?** Pick a voice, change its delivery on a particular word and listen to the other character’s reply. Export the performances as separate tracks, subtitles and mouth cues for an editable Blender scene.
 
+**[Try the blind casting test](https://cuenima-casting.amalabaev.chatgpt.site/?lang=en)** · Which take would you animate? Listen to three English lines, pick a performance for each, then see how the takes were made. No sign-in required. Sending your picks and comments is optional.
+
 **[Try Core 0.2 in Studio](docs/CORE-STUDIO.md)** · [Short replies](studio/Exemple-Core-Reactions.json) · [English script](studio/Exemple-Core-EN.json) · [Mixed dialogue](studio/Exemple-Core-Mixte.json)
 
 Choose a language per line. Compare four readings of a short reaction, or retake an English turn from irony to embarrassment. The optional English aligner times the mouth poses against your rendered speech. The editor labels estimates when that check is unavailable. Five synthetic English voices are included. The CPU preview speaks French.
