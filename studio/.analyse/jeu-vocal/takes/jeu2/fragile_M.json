@@ -1,0 +1,10 @@
+{
+  "id": "fragile_M",
+  "p": "M",
+  "scene": "jeu2",
+  "text": "On va pouvoir rentrer, alors.",
+  "model": "qwen",
+  "ref": "age/mamie_07_v",
+  "sr": 24000,
+  "duration": 2.16
+}

@@ -1,0 +1,13 @@
+{
+ "licence": "CC BY-SA 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "protocol_sha256": "7c4de6315974afde596b6f637df54cf1a8f8928814bdd4c2c9e69120d55d66c4",
+ "revision": "47cb4ec3437ef5497b6092b8c6d1e0b5b1d86dc0",
+ "rule": {
+  "automatic_audio": false,
+  "clear_gain_at_200ms": true,
+  "placement": "model",
+  "rate": "constant"
+ },
+ "source": "Hunter et al., SUMM-RE 2024, LPL Aix-Marseille et LINAGORA. https://huggingface.co/datasets/linagora/SUMM-RE"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "I_03_jeu",
+  "p": "I",
+  "scene": "nuances",
+  "text": "Tu peux te rapprocher ? J'ai pas envie qu'ils nous entendent.",
+  "model": "vox",
+  "ref": "portraits/essai_I_v1",
+  "sr": 48000,
+  "duration": 3.2,
+  "adapter": {
+    "run": "voix-fr",
+    "checkpoint": "best"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "fragile_L",
+  "p": "L",
+  "scene": "jeu2",
+  "text": "Je te rassure, je vais très bien. Enfin, je vais bien.",
+  "model": "qwen",
+  "ref": "portraits/essai_L_d1",
+  "sr": 24000,
+  "duration": 4.24
+}

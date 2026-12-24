@@ -1,0 +1,14 @@
+{
+  "id": "L_01_jeu",
+  "p": "L",
+  "scene": "murmure",
+  "text": "Tout doucement… viens voir, je vais te montrer un truc.",
+  "model": "vox",
+  "ref": "portraits/essai_L_d1",
+  "sr": 48000,
+  "duration": 4.16,
+  "adapter": {
+    "run": "voix-fr",
+    "checkpoint": "best"
+  }
+}

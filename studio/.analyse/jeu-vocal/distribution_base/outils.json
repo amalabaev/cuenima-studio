@@ -1,0 +1,38 @@
+{
+  "wheel": {
+    "version": "0.48.0",
+    "license": "MIT",
+    "archive": {
+      "filename": "wheel-0.48.0-py3-none-any.whl",
+      "bytes": 33320,
+      "sha256": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab",
+      "url": "https://files.pythonhosted.org/packages/2e/29/69cfbb602cd91690c55d38ba9fe53e6a7e76a6fa647bf38f19c138d25449/wheel-0.48.0-py3-none-any.whl",
+      "type": "bdist_wheel",
+      "index": "https://pypi.org/pypi/wheel/0.48.0/json"
+    }
+  },
+  "setuptools": {
+    "version": "84.2.1",
+    "license": "MIT",
+    "archive": {
+      "filename": "setuptools-84.2.1-py3-none-any.whl",
+      "bytes": 876263,
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "url": "https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl",
+      "type": "bdist_wheel",
+      "index": "https://pypi.org/pypi/setuptools/84.2.1/json"
+    }
+  },
+  "pip": {
+    "version": "26.3.1",
+    "license": "MIT",
+    "archive": {
+      "filename": "pip-26.3.1-py3-none-any.whl",
+      "bytes": 1951159,
+      "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+      "url": "https://files.pythonhosted.org/packages/81/58/267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/pip-26.3.1-py3-none-any.whl",
+      "type": "bdist_wheel",
+      "index": "https://pypi.org/pypi/pip/26.3.1/json"
+    }
+  }
+}

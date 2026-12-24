@@ -1,0 +1,14 @@
+{
+  "id": "I_06_jeu",
+  "p": "I",
+  "scene": "nuances",
+  "text": "Mais attends, tu vas pas me laisser ici, quand même !",
+  "model": "vox",
+  "ref": "portraits/essai_I_v1",
+  "sr": 48000,
+  "duration": 2.24,
+  "adapter": {
+    "run": "voix-fr",
+    "checkpoint": "best"
+  }
+}

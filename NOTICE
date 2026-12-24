@@ -1,0 +1,44 @@
+Cuenima Studio
+Copyright 2026 Cuenima contributors
+
+Unless specified below, original software and technical documentation are
+available under the Apache License, Version 2.0. Retain the license,
+relevant notices and a statement of changes when redistributing.
+No license to use Cuenima as a trademark or logo is granted.
+
+Core 0.2 includes French and English direction controls and English
+take selection coefficients. Cuenima contributors offer their rights
+in these parameters under Apache 2.0. They used Qwen3-TTS VoiceDesign
+and Base by the Qwen team. The upstream model weights are excluded.
+See core/NOTICE and core/cuenima_core/NOTICE.md.
+
+CMUdict (Carnegie Mellon Pronouncing Dictionary)
+Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
+The dictionary and its original license are in
+studio/.analyse/jeu-vocal/calage_blender/cmudict/.
+Keep the copyright, conditions and disclaimer in its LICENSE file.
+
+The optional English alignment model facebook/wav2vec2-base-960h is
+downloaded separately. Its model card declares Apache 2.0.
+See docs/ATTRIBUTIONS.md for both source revisions.
+
+The Blender add-on code and the Blender Python importer are distributed
+as source under GPL-3.0-or-later. See blender/extension/LICENSE,
+blender/extension/NOTICE and the importer's LICENCES-CUENIMA.txt.
+
+The duration, prosody and response profiles identified in LICENSING.md
+adapt SUMM-RE by Laboratoire Parole et Langage, Aix-Marseille Université
+and LINAGORA, ANR-20-CE23-0017. These adaptations are CC BY-SA 4.0.
+The French focus profile and the local reading adapter are CC BY 4.0.
+See docs/ATTRIBUTIONS.md and studio/CREDITS.md for the required source
+credits, processing and file-level exceptions. Retain the embedded Core
+notices in core/NOTICE and core/cuenima_core/NOTICE.md.
+
+Project media identified in LICENSING.md are CC BY 4.0 to the extent of
+the rights the contributors can grant. Credit Cuenima contributors,
+retain the applicable sources and license links, and state modifications.
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Conditions for tools, bundled resources and user-created media are distinct.
+No human speaker, research group or model provider endorses this project.

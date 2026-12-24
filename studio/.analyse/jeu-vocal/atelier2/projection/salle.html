@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Une scène, deux prises</title>
+<style>
+:root {
+  --papier:#faf4e6; --encre:#1c292d; --rouge:#ac3025; --corail:#ff8972;
+  --fin:#cfc4b0; --gris:#575954; --titre:Georgia, "Times New Roman", serif;
+  color-scheme:light;
+}
+* {box-sizing:border-box}
+body {margin:0; color:var(--encre); background:var(--papier); font:16px/1.45 "Segoe UI",Arial,sans-serif}
+main {width:min(840px,92%); margin:0 auto; padding:clamp(22px,4vh,48px) 0 36px}
+p,h1,h2 {margin:0}
+h1,h2 {font-family:var(--titre); line-height:1.07; letter-spacing:-.04em}
+h1 {font-size:clamp(39px,6.3vw,65px); margin:9px 0}
+h1 em {color:var(--rouge); font-weight:normal}
+h2 {font-size:32px}
+button,textarea,input {font:inherit; color:inherit}
+button,label,input[type="range"] {cursor:pointer; touch-action:manipulation}
+button {display:inline-flex; align-items:center; justify-content:center; gap:8px; line-height:1.2;
+  min-height:44px; background:none; border:0; padding:0; font-size:15px; font-weight:600}
+button:disabled, input:disabled, fieldset:disabled label {cursor:default}
+:focus-visible, input:focus-visible+span {outline:3px solid #287390; outline-offset:3px}
+svg {width:18px; height:18px; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.7}
+.mast {display:flex; align-items:center; gap:12px; color:var(--rouge)}
+.mast b {font-size:12px; text-transform:uppercase; letter-spacing:.18em}
+.ligne {height:1px; flex:1; background:var(--fin)}
+.conseil {font-size:14px; color:var(--gris); display:flex; align-items:center; gap:7px}
+.reel {width:30px; height:30px}
+.intro {color:var(--gris); margin-bottom:22px}
+#cabine {position:relative; background:var(--encre); color:var(--papier); border-radius:16px; padding:0 24px}
+#cabine:before,#cabine:after {content:""; position:absolute; width:18px; height:18px; border-radius:50%;
+  background:var(--papier); top:calc(50% - 9px); left:-9px}
+#cabine:after {left:auto; right:-9px}
+.prise {display:grid; grid-template-columns:34px 50px minmax(100px,1fr) auto auto; gap:18px;
+  align-items:center; padding:18px 0}
+.prise+.prise {border-top:1px dashed #788180}
+.lettre {font:italic bold 40px/1 var(--titre); text-align:center}
+.lire {width:50px; height:50px; background:var(--corail); color:var(--encre); border-radius:50%}
+.lire svg {width:22px; height:22px; fill:currentColor; stroke:none}
+.lire:not(.active) .pause,.active .play {display:none}
+.lecture {display:grid; gap:2px; grid-template-columns:1fr auto; min-width:0}
+.etat,.temps {font-size:13px; line-height:1.3}
+.etat {color:#d5d9d6}
+.en-cours .etat,.en-cours .lettre {color:var(--corail)}
+.temps {font-variant-numeric:tabular-nums; letter-spacing:.03em}
+input[type=range] {appearance:none; width:100%; min-width:0; height:26px; border:0;
+  grid-column:1/-1; margin:0; background:transparent; --p:0%;
+  --barre:linear-gradient(to right,var(--corail) var(--p),#788180 var(--p))}
+input[type=range]::-webkit-slider-runnable-track {background:var(--barre); height:4px; border-radius:3px}
+input[type=range]::-moz-range-track {background:var(--barre); height:4px; border-radius:3px}
+input[type=range]::-webkit-slider-thumb {appearance:none; width:14px; height:14px; border-radius:50%; border:none; margin-top:-5px; background:var(--papier)}
+input[type=range]::-moz-range-thumb {width:14px; height:14px; border-radius:50%; border:none; background:var(--papier)}
+#cabine :focus-visible {outline-color:var(--papier)}
+#cabine button:disabled {color:#a7afaf}
+#cabine .lire:disabled {background:#a7afaf; color:var(--encre)}
+.ponctuer,.debut {font-size:14px; gap:6px}
+.ponctuer {border-left:1px solid #586567; padding-left:18px}
+.bilan {display:flex; gap:14px; flex-wrap:wrap; align-items:baseline; margin:26px 0 10px}
+#suivi {font-size:14px; color:var(--gris)}
+#questions {border:0; padding:0; margin:0; min-width:0}
+.choix {border-top:1px solid var(--fin); display:grid; grid-template-columns:1fr auto;
+  gap:15px; align-items:center; padding:9px 0}
+.choix:last-child {border-bottom:1px solid var(--fin)}
+.choix>p {font-weight:600; line-height:1.35}
+.options {display:grid; grid-template-columns:48px 48px auto; gap:6px; text-align:center}
+.options label {position:relative}
+.options input {position:absolute; width:1px; height:1px; opacity:0}
+.options span {display:flex; justify-content:center; align-items:center; border:1px solid #a29887;
+  border-radius:8px; min-height:42px; padding:6px 13px; line-height:1.15; font-weight:600}
+.options label:last-child span {font-size:14px; font-weight:500}
+input:checked+span {color:white; background:var(--rouge); border-color:var(--rouge)}
+input:disabled+span {color:#6b6a61; border-color:var(--fin)}
+.note {display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin:18px 0 7px; font-weight:600}
+.note small {font-weight:400; font-size:14px; color:var(--gris)}
+textarea {display:block; padding:11px 14px; width:100%; border:1px solid #bdb4a1;
+  border-radius:9px; background:#fffaf1; resize:vertical; min-height:74px}
+textarea::placeholder {color:#6c6b65}
+.actions {display:flex; flex-wrap:wrap; gap:10px; margin:17px 0 12px}
+.actions button {padding:12px 18px; border-radius:9px; border:1px solid var(--encre); min-height:48px}
+#prendre {background:var(--rouge); border-color:var(--rouge); color:white}
+.actions button:disabled,#prendre:disabled {background:#e6dfd1; color:#65635b; border-color:transparent}
+#message {color:var(--rouge); font-weight:600; margin-bottom:8px}
+#message:empty {margin:0}
+.fin {color:var(--gris); font-size:14px}
+[hidden] {display:none!important}
+@media(hover:hover) {
+  .lire:enabled:hover {background:#ffaf9e}
+  .debut:enabled:hover,.ponctuer:enabled:hover {color:var(--corail)}
+  .options input:enabled:not(:checked)+span:hover {border-color:var(--rouge); color:var(--rouge)}
+  #prendre:enabled:hover {background:#8e231a}
+  #copier:enabled:hover {background:#e8e2d6}
+}
+@media(max-width:760px) {
+  .prise {grid-template-columns:30px 46px 1fr 1fr; gap:3px 14px; padding:14px 0 5px}
+  .lire {width:46px; height:46px}
+  .lecture {grid-column:3/-1}
+  .debut {grid-column:1/4; justify-self:start}
+  .ponctuer {grid-column:4; border:0; padding:0; justify-self:end; white-space:nowrap}
+  .choix {grid-template-columns:1fr; gap:8px; padding:13px 0}
+  .options {grid-template-columns:1fr 1fr 2.4fr}
+  .options span {min-height:44px; padding:5px}
+}
+@media(max-width:560px) {
+  main {width:91%}
+  .conseil {display:none}
+  h1 em {display:block}
+  h1 {font-size:clamp(40px,11.5vw,55px)}
+  #cabine {padding:0 17px}
+  .prise {gap:3px 10px}
+  .lettre {font-size:36px}
+  .intro {margin-bottom:16px}
+  .bilan {margin-top:19px; gap:5px; flex-direction:column}
+  .actions button {flex:1 1 100%}
+  .note {flex-wrap:wrap; gap:2px 6px}
+}
+@media(max-width:360px) {
+  .prise {grid-template-columns:25px 42px 1fr 1fr}
+  .lire {width:42px; height:42px}
+  .etat,.temps {font-size:12px}
+  .ponctuer,.debut {font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="mast">
+      <svg class="reel" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="14" cy="15" r="12.5"/><circle cx="14" cy="15" r="1"/>
+        <g fill="currentColor" stroke="none"><circle cx="14" cy="8.6" r="3"/>
+        <circle cx="14" cy="21.4" r="3"/><circle cx="7.6" cy="15" r="3"/><circle cx="20.4" cy="15" r="3"/></g>
+        <path d="M14 27.5h9c4 0 4-3 7-3"/>
+      </svg>
+      <b>Écoute à l’aveugle</b><span class="ligne"></span>
+      <span class="conseil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 13h4v8H5q-2 0-2-2zM21 13h-4v8h2q2 0 2-2z"/></svg>Au casque si possible</span>
+    </div>
+    <h1>Une scène, <em>deux prises.</em></h1>
+    <p class="intro">Les lettres sont tirées au sort. Écoutez les deux prises en entier, dans l’ordre de votre choix.</p>
+  </header>
+  <noscript>Pour écouter cette page hors ligne, ouvrez le fichier dans un navigateur avec JavaScript activé.</noscript>
+  <section id="cabine" aria-label="Écoute des deux prises"></section>
+  <template id="modele">
+    <div class="prise" role="group">
+      <span class="lettre" aria-hidden="true"></span>
+      <button class="lire" type="button">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><path class="play" d="M6 2 20 11 6 20Z"/><path class="pause" d="M4 3h5v16H4zM13 3h5v16h-5z"/></svg>
+      </button>
+      <div class="lecture">
+        <span class="etat">À écouter</span><span class="temps">0:00 / –:––</span>
+        <input type="range" min="0" max="1" step="0.1" value="0" disabled>
+      </div>
+      <button class="debut" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16m14-16L8 12l11 8Z"/></svg>Du début
+      </button>
+      <button class="ponctuer" type="button" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>Noter l’instant
+      </button>
+    </div>
+  </template>
+  <section aria-labelledby="titre">
+    <div class="bilan">
+      <h2 id="titre">Votre avis</h2>
+      <p id="suivi" role="status">Lancez les deux prises pour pouvoir voter.</p>
+    </div>
+    <fieldset id="questions" disabled aria-labelledby="titre" aria-describedby="suivi">
+      <div class="choix" role="radiogroup" aria-labelledby="q1"><p id="q1">Dans quelle prise le jeu est-il le plus crédible&nbsp;?</p><div class="options" data-critere="jeu"></div></div>
+      <div class="choix" role="radiogroup" aria-labelledby="q2"><p id="q2">Où les voix sont-elles les plus naturelles&nbsp;?</p><div class="options" data-critere="naturel"></div></div>
+      <div class="choix" role="radiogroup" aria-labelledby="q3"><p id="q3">Où comprenez-vous le mieux les mots&nbsp;?</p><div class="options" data-critere="clarte"></div></div>
+    </fieldset>
+    <label class="note" for="remarque">Une réplique, un instant… <small>Facultatif · sans nom ni coordonnées</small></label>
+    <textarea id="remarque" rows="2" maxlength="800" autocomplete="off" spellcheck="false" placeholder="Dans A, à 0:12, on entend une hésitation avant la réponse…"></textarea>
+    <div class="actions">
+      <button type="button" id="prendre" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Télécharger mon avis
+      </button>
+      <button type="button" id="copier" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></svg>Copier mon avis
+      </button>
+    </div>
+    <p id="message" role="status"></p>
+    <textarea id="manuel" hidden readonly aria-label="Avis à copier manuellement" rows="5"></textarea>
+    <p class="fin">Rien n’est envoyé automatiquement. Transmettez le fichier ou le texte copié à la personne qui vous a confié la scène. L’avis contient vos choix, votre remarque et les secondes écoutées par prise. Un numéro aléatoire créé à l’ouverture évite de compter deux fois le même fichier.</p>
+  </section>
+</main>
+<audio hidden preload="metadata" data-jeton="@JETON1@" src="data:audio/wav;base64,@SON1@"></audio>
+<audio hidden preload="metadata" data-jeton="@JETON2@" src="data:audio/wav;base64,@SON2@"></audio>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const lettres = ["A","B"];
+const seance = Array.from(crypto.getRandomValues(new Uint8Array(16)), octet=>octet.toString(16).padStart(2,'0')).join('');
+const pistes = Array.from(document.querySelectorAll("audio"));
+if (crypto.getRandomValues(new Uint8Array(1))[0] & 1) pistes.reverse();
+const questions = $("questions"), note = $("remarque"), message = $("message"), manuel = $("manuel");
+const ecoute = [0,0], choix = {};
+const horloge = t => Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+const texteSimple = /^[\p{L}\p{N}\p{M}\p{Zs}\n.,:;!?…'’‘"“”«»()[\]‑–—\/%+&-]*$/u;
+note.value = "";
+for (const ligne of document.querySelectorAll(".options")) {
+  const critere = ligne.dataset.critere;
+  for (const valeur of [...lettres, "indecis"]) {
+    const label = document.createElement("label"), input = document.createElement("input"), span = document.createElement("span");
+    input.type = "radio"; input.name = critere; input.value = valeur; input.autocomplete = "off";
+    span.textContent = valeur === "indecis" ? "Impossible de décider" : valeur;
+    input.addEventListener("change", () => {
+      if (questions.disabled) return;
+      choix[critere] = valeur; effacerMessage(); verifier();
+    });
+    label.append(input, span); ligne.append(label);
+  }
+}
+function effacerMessage() {
+  manuel.hidden = true; manuel.value = ""; message.textContent = "";
+}
+function verifier() {
+  const nombre = ecoute.filter(t => t > 0).length;
+  questions.disabled = nombre < 2;
+  const pret = nombre === 2 && Object.keys(choix).length === 3;
+  const suivi = nombre === 0 ? "Lancez les deux prises pour pouvoir voter." :
+    nombre === 1 ? "Écoutez aussi la prise " + (ecoute[0] ? "B" : "A") + " pour pouvoir voter." :
+    pret ? "Votre avis est prêt à partager." : "Répondez aux trois questions pour partager votre avis.";
+  if ($("suivi").textContent !== suivi) $("suivi").textContent = suivi;
+  $("copier").disabled = $("prendre").disabled = !pret;
+  return pret;
+}
+pistes.forEach((son,i) => {
+  const lettre = lettres[i], bloc = $("modele").content.firstElementChild.cloneNode(true);
+  const lire = bloc.querySelector(".lire"), debut = bloc.querySelector(".debut"), noter = bloc.querySelector(".ponctuer");
+  const temps = bloc.querySelector(".temps"), etat = bloc.querySelector(".etat"), position = bloc.querySelector("input");
+  bloc.setAttribute("aria-label", "Prise " + lettre);
+  bloc.querySelector(".lettre").textContent = lettre;
+  debut.setAttribute("aria-label", "Écouter " + lettre + " depuis le début");
+  noter.setAttribute("aria-label", "Noter l’instant de la prise " + lettre);
+  position.setAttribute("aria-label", "Position dans la prise " + lettre);
+  $("cabine").append(bloc);
+
+  function afficher() {
+    const t = son.currentTime, duree = son.duration;
+    if (Number.isFinite(duree) && duree > 0) {
+      position.disabled = false; position.max = duree; position.value = t;
+      position.style.setProperty("--p", Math.min(100,100*t/duree)+"%");
+      temps.textContent = horloge(t) + " / " + horloge(duree);
+      position.setAttribute("aria-valuetext", horloge(t) + " sur " + horloge(duree));
+    }
+    // Les plages déjà parcourues excluent les sauts et ne comptent qu'une fois les relectures.
+    const plages = son.played;
+    let secondes = 0;
+    for (let k=0; k<plages.length; k++) secondes += plages.end(k) - plages.start(k);
+    if (secondes > 0) {
+      const premiere = !ecoute[i];
+      ecoute[i] = Math.max(ecoute[i], Math.max(.01, Math.round(secondes*100)/100));
+      noter.disabled = false;
+      if (premiere) verifier();
+    }
+    const active = !son.paused && !son.ended;
+    lire.classList.toggle("active", active); bloc.classList.toggle("en-cours", active);
+    lire.setAttribute("aria-label", (active ? "Mettre en pause " : "Écouter ") + lettre);
+    etat.textContent = son.ended ? "Terminée" : active ? "Lecture" : ecoute[i] ? "En pause" : "À écouter";
+    if (son.error) {
+      lire.disabled = debut.disabled = noter.disabled = position.disabled = true;
+      etat.textContent = "Indisponible";
+      message.textContent = "Cette prise est illisible. Ouvrez le fichier complet dans un navigateur récent.";
+    }
+  }
+  async function jouer(duDebut) {
+    pistes[1-i].pause();
+    if (duDebut || son.ended) son.currentTime = 0;
+    try { await son.play(); }
+    catch (err) {
+      if (err.name !== "AbortError") message.textContent = "Lecture impossible. Essayez d’ouvrir le fichier dans un autre navigateur.";
+    }
+  }
+  lire.addEventListener("click", () => son.paused ? jouer(false) : son.pause());
+  debut.addEventListener("click", () => jouer(true));
+  position.addEventListener("input", () => { son.currentTime = Number(position.value); afficher(); });
+  noter.addEventListener("click", () => {
+    const repere = (note.value.trim() ? "\n" : "") + lettre + " [" + horloge(son.currentTime) + "] — ";
+    son.pause(); effacerMessage();
+    if (note.value.length + repere.length > note.maxLength) {
+      message.textContent = "La remarque est limitée à 800 caractères."; return;
+    }
+    note.value += repere; note.focus(); note.selectionStart = note.selectionEnd = note.value.length;
+  });
+  for (const type of ["loadedmetadata","durationchange","timeupdate","seeked","play","playing","pause","ended","error"]) {
+    son.addEventListener(type, afficher);
+  }
+  afficher();
+});
+note.addEventListener("input", effacerMessage);
+function avis() {
+  effacerMessage();
+  if (!verifier()) return;
+  if (!texteSimple.test(note.value)) {
+    message.textContent = "Gardez uniquement le texte de votre écoute et la ponctuation courante, sans balises.";
+    note.focus(); return;
+  }
+  return JSON.stringify({
+    version:2, session:seance, essai:"@ESSAI@",
+    pistes:{A:pistes[0].dataset.jeton,B:pistes[1].dataset.jeton},
+    ecoute_s:{A:ecoute[0],B:ecoute[1]},
+    ...choix, remarque:note.value.trim()
+  },null,2);
+}
+$("prendre").addEventListener("click", () => {
+  const texte = avis(); if (!texte) return;
+  const url = URL.createObjectURL(new Blob([texte], {type:"application/json"}));
+  const lien = document.createElement("a");
+  lien.href = url; lien.download = "avis-ecoute.json";
+  document.body.append(lien); lien.click(); lien.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  message.textContent = "Transmettez le fichier avis-ecoute.json après son téléchargement.";
+});
+$("copier").addEventListener("click", async () => {
+  const texte = avis(); if (!texte) return;
+  try {
+    await navigator.clipboard.writeText(texte);
+    message.textContent = "Avis copié. Collez-le dans votre message.";
+  } catch {
+    manuel.hidden = false; manuel.value = texte; manuel.focus(); manuel.select();
+    message.textContent = "Copie automatique indisponible. Copiez le texte sélectionné ci-dessous.";
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+/* Panneau facultatif du montage. Toutes les règles restent dans le composant. */
+details.ps-intonation {
+  --pi-encre:var(--ink,#163532);
+  --pi-vert:var(--t,#145a52);
+  --pi-terre:var(--terre,#963e25);
+  --pi-sourd:#53635f;
+  --pi-filet:#ccd7cb;
+  --pi-papier:var(--white,#fffdf7);
+  margin:10px 0 6px;
+  max-width:100%;
+  min-width:0;
+  border:1px solid var(--pi-filet);
+  border-radius:10px;
+  background:var(--pi-papier);
+  color:var(--pi-encre);
+  text-align:left;
+  font:inherit;
+  font-size:14px;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+.ps-intonation * {box-sizing:border-box}
+.ps-intonation [hidden] {display:none!important}
+.ps-intonation .pi-titre {
+  cursor:pointer;
+  padding:10px 13px;
+  font-size:14px;
+  font-weight:650;
+  line-height:1.4;
+  color:var(--pi-vert);
+  border-radius:9px;
+}
+.ps-intonation .pi-titre:hover {background:#eff5ed}
+.ps-intonation .pi-corps {min-width:0;padding:1px 13px 12px}
+.ps-intonation .pi-vue {min-width:0;max-width:100%}
+.ps-intonation .pi-entete,.ps-intonation .pi-legende,.ps-intonation .pi-phrase,.ps-intonation .pi-indices {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px 12px;
+  min-width:0;
+}
+.ps-intonation .pi-entete {justify-content:space-between;margin:0 0 8px}
+.ps-intonation .pi-nom {color:var(--pi-encre);font-size:14px;font-weight:650}
+.ps-intonation .pi-legende {font-size:12px;color:var(--pi-sourd);font-variant-numeric:tabular-nums}
+.ps-intonation .pi-melodie,.ps-intonation .pi-niveau {display:inline-flex;align-items:center;gap:6px}
+.ps-intonation .pi-melodie:before,.ps-intonation .pi-niveau:before {
+  content:"";
+  display:inline-block;
+  width:15px;
+  height:3px;
+  background:#11675a;
+  border-radius:2px;
+}
+.ps-intonation .pi-niveau:before {height:8px;background:#c18537}
+.ps-intonation .pi-grille {
+  display:grid;
+  grid-template-columns:32px minmax(0,1fr);
+  align-items:stretch;
+  gap:3px 6px;
+  width:100%;
+  margin:4px 0 8px;
+  min-width:0;
+}
+.ps-intonation .pi-axe,.ps-intonation .pi-temps {
+  display:flex;
+  justify-content:space-between;
+  gap:3px;
+  color:var(--pi-sourd);
+  font-size:12px;
+  line-height:1.2;
+  font-variant-numeric:tabular-nums;
+}
+.ps-intonation .pi-axe {padding:3px 0 37px;flex-direction:column;align-items:flex-end}
+.ps-intonation .pi-temps {grid-column:2;min-width:0;flex-wrap:wrap}
+.ps-intonation .pi-temps span {white-space:nowrap}
+.ps-intonation .pi-sans-hauteur .pi-axe {padding:1px 0}
+.ps-intonation button {
+  appearance:none;
+  max-width:100%;
+  min-width:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  font:inherit;
+  font-size:14px;
+  line-height:1.3;
+  color:var(--pi-encre);
+  text-align:left;
+  cursor:pointer;
+  touch-action:manipulation;
+  overflow-wrap:anywhere;
+  white-space:normal;
+  min-height:36px;
+  padding:6px 9px;
+  margin:0;
+  border:1px solid var(--pi-filet);
+  background:var(--pi-papier);
+  border-radius:8px;
+}
+.ps-intonation button:focus-visible,.ps-intonation summary:focus-visible {
+  outline:3px solid #a4471e;
+  outline-offset:2px;
+}
+.ps-intonation button.pi-trace {
+  isolation:isolate;
+  position:relative;
+  display:block;
+  overflow:hidden;
+  width:100%;
+  height:144px;
+  background:#f2f6ed;
+  border:1px solid #c5d3c6;
+  cursor:pointer;
+  padding:0;
+}
+.ps-intonation .pi-sans-hauteur .pi-trace {height:82px}
+.ps-intonation .pi-trace svg {position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.ps-intonation .pi-departs {fill:none;stroke:#325d502d;stroke-width:1}
+.ps-intonation .pi-mediane {fill:none;stroke:#71998e;stroke-width:1;stroke-dasharray:4 5}
+.ps-intonation .pi-hauteur {fill:none;stroke:#11675a;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ps-intonation .pi-volume {fill:#ce913a;stroke:#a16723;stroke-width:.8;stroke-linejoin:round}
+.ps-intonation .pi-choix,.ps-intonation .pi-lecture,.ps-intonation .pi-jalon {
+  position:absolute;
+  top:0;
+  bottom:0;
+  pointer-events:none;
+}
+.ps-intonation .pi-choix {background:#c7e4d6;min-width:1px}
+.ps-intonation .pi-appui {--pi-jalon:#99401c}
+.ps-intonation .pi-bascule {--pi-jalon:#654589}
+.ps-intonation .pi-jalon {border-left:1.5px dashed var(--pi-jalon)}
+.ps-intonation .pi-jalon:before,.ps-intonation .pi-indice:before {
+  content:"";
+  display:block;
+  flex:none;
+  width:8px;
+  height:8px;
+  background:var(--pi-jalon);
+  border-radius:50%;
+}
+.ps-intonation .pi-jalon:before {position:absolute;top:4px;left:-4.5px}
+.ps-intonation .pi-bascule:before {border-radius:1px;transform:rotate(45deg)}
+.ps-intonation .pi-lecture {
+  z-index:1;
+  width:2px;
+  transform:translateX(-1px);
+  background:#142225;
+  box-shadow:0 0 0 1px #fffdf795;
+}
+.ps-intonation .pi-lecture:before {
+  content:"";
+  position:absolute;
+  left:-4px;
+  border:5px solid transparent;
+  border-top:8px solid #142225;
+}
+.ps-intonation .pi-phrase {gap:5px;margin:9px 0 0}
+.ps-intonation button.pi-mot {min-width:min(36px,100%);font-weight:550}
+.ps-intonation .pi-fleche {font-size:16px;color:var(--pi-vert);line-height:1;font-weight:700}
+.ps-intonation .pi-creux {color:var(--pi-terre);font-weight:700;white-space:nowrap}
+.ps-intonation .pi-mot.pi-vise,.ps-intonation .pi-mot:hover {background:#dfefe4;border-color:#428474}
+.ps-intonation .pi-mot.pi-entendu {background:var(--pi-vert);border-color:var(--pi-vert);color:white}
+.ps-intonation .pi-mot.pi-entendu span {color:inherit}
+.ps-intonation .pi-info,.ps-intonation .pi-precision,.ps-intonation .pi-statut,.ps-intonation .pi-erreur {
+  margin:7px 0 0;
+  color:var(--pi-sourd);
+  font-size:13px;
+  line-height:1.45;
+  font-variant-numeric:tabular-nums;
+}
+.ps-intonation .pi-texte {font-size:15px;line-height:1.4;margin:7px 0 0}
+.ps-intonation .pi-indices {gap:6px;margin:9px 0 0}
+.ps-intonation .pi-indices button,.ps-intonation .pi-reessayer {
+  font-size:13px;
+  line-height:1.35;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  color:var(--pi-vert);
+}
+.ps-intonation button.pi-indice {gap:8px;color:var(--pi-jalon)}
+.ps-intonation .pi-indice:hover,.ps-intonation .pi-reessayer:hover {background:#f6efde;border-color:currentColor}
+.ps-intonation button.pi-entier {margin-left:auto;background:#e6f0e4;border-color:#b7d0bf}
+.ps-intonation .pi-entier:hover {border-color:var(--pi-vert)}
+.ps-intonation .pi-erreur {color:var(--pi-terre)}
+.ps-intonation .pi-erreur:empty {margin:0}
+.ps-intonation .pi-reessayer {margin-top:8px}
+@media (max-width:540px),(pointer:coarse) {
+  .ps-intonation .pi-corps {padding:0 10px 11px}
+  .ps-intonation .pi-titre {padding:12px 10px}
+  .ps-intonation button {min-height:42px}
+  .ps-intonation button.pi-mot {min-width:min(40px,100%)}
+  .ps-intonation button.pi-entier {margin-left:0}
+  .ps-intonation .pi-legende {gap:4px 9px}
+  .ps-intonation .pi-grille {grid-template-columns:29px minmax(0,1fr);gap:4px}
+}
+@media(forced-colors:active) {
+  .ps-intonation .pi-hauteur,.ps-intonation .pi-volume,.ps-intonation .pi-mediane {stroke:CanvasText}
+  .ps-intonation .pi-mot.pi-entendu,.ps-intonation .pi-mot.pi-vise {outline:2px solid Highlight}
+  .ps-intonation .pi-lecture {border-left:2px solid Highlight}
+}

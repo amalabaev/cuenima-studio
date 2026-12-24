@@ -1,0 +1,6 @@
+# Retain the exact bytes shipped with the studio, including the timing checksum.
+cuenima_core/*.npz binary
+cuenima_core/*.npy binary
+cuenima_core/poids_debit.json -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+cuenima_core/_debit_fr.py -text
+cuenima_core/LICENSE-APACHE-2.0.txt -text

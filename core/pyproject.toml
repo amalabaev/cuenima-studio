@@ -1,0 +1,15 @@
+[build-system]
+requires = []
+build-backend = "build_core"
+backend-path = ["."]
+
+[project]
+name = "cuenima-core"
+version = "0.2.0.dev4"
+description = "French and English acting plans and temporary decoder steering for Qwen3-TTS Base 1.7B"
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = []
+license = "Apache-2.0 AND CC-BY-SA-4.0"
+license-files = ["LICENSE", "NOTICE", "LICENSES/CC-BY-SA-4.0.txt", "cuenima_core/NOTICE.md"]
+authors = [{ name = "Cuenima contributors" }]

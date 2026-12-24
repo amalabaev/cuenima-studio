@@ -1,0 +1,47 @@
+{
+  "title": "La coupe de cheveux",
+  "scene": "bureau",
+  "context": "Léo se moque de la nouvelle coupe d’Inès. Il réalise un peu tard qui tenait les ciseaux.",
+  "personnages": {
+    "I": "Inès",
+    "L": "Léo",
+    "M": "Mamie"
+  },
+  "casting": {
+    "I": "jour",
+    "L": "proche",
+    "M": "malice"
+  },
+  "lines": [
+    {
+      "p": "L",
+      "language": "en",
+      "text": "Bold haircut. Wait, you did it yourself?",
+      "expression": {
+        "debut": "ironique",
+        "fin": "excuse",
+        "pivot": "Wait",
+        "accent": "Bold",
+        "dose": 70
+      },
+      "direction_bank": "en-wry",
+      "core_takes": 4,
+      "core_retake": 90,
+      "core_seed": 200085,
+      "core_voice": "leo"
+    },
+    {
+      "p": "I",
+      "language": "en",
+      "text": "No. You did. Last night.",
+      "expression": {
+        "debut": "ironique",
+        "fin": "ironique",
+        "dose": 62
+      },
+      "direction_bank": "en",
+      "gap": 0.35,
+      "core_voice": "june"
+    }
+  ]
+}

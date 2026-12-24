@@ -1,0 +1,10 @@
+{
+  "id": "affole_L",
+  "p": "L",
+  "scene": "jeu2",
+  "text": "Attends, c'est quoi, ce truc ?",
+  "model": "qwen",
+  "ref": "portraits/essai_L_d1",
+  "sr": 24000,
+  "duration": 1.68
+}

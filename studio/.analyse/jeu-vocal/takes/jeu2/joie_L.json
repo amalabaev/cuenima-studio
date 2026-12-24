@@ -1,0 +1,10 @@
+{
+  "id": "joie_L",
+  "p": "L",
+  "scene": "jeu2",
+  "text": "Je croyais que t’étais parti. T’es vraiment resté ?",
+  "model": "qwen",
+  "ref": "portraits/essai_L_d1",
+  "sr": 24000,
+  "duration": 3.76
+}

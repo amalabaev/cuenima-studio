@@ -1,0 +1,95 @@
+{
+  "id": "les-cles-du-velo",
+  "title": "Les clés du vélo",
+  "scene": "hall",
+  "context": "À la fenêtre du palier. Inès voit Max en bas. Léo cherche ses clés, certain d'avoir été très clair. Les deux réponses de Léo contiennent exactement les mêmes mots. Il rectifie d'abord le verbe puis le nom.",
+  "lines": [
+    {
+      "i": 1,
+      "p": "I",
+      "text": "T’as donné ton vélo à Max ?",
+      "jeu": "Une vraie question. Elle le voit dans la rue.",
+      "expression": {
+        "debut": "doute",
+        "fin": "doute",
+        "dose": 45
+      },
+      "ton": "doute"
+    },
+    {
+      "i": 2,
+      "p": "L",
+      "text": "Je lui ai prêté mon vélo.",
+      "jeu": "Il corrige le verbe.",
+      "expression": {
+        "debut": "conversation",
+        "fin": "conversation",
+        "dose": 0
+      },
+      "ton": "conversation"
+    },
+    {
+      "i": 3,
+      "p": "I",
+      "text": "Ah. Et ta voiture aussi ?",
+      "jeu": "Elle continue de regarder en bas.",
+      "expression": {
+        "debut": "surprise",
+        "fin": "doute",
+        "dose": 51,
+        "pivot": "Et"
+      },
+      "ton": "doute"
+    },
+    {
+      "i": 4,
+      "p": "L",
+      "text": "Je lui ai prêté mon vélo.",
+      "jeu": "Cette fois, il précise le véhicule.",
+      "expression": {
+        "debut": "conversation",
+        "fin": "conversation",
+        "dose": 0
+      },
+      "ton": "conversation"
+    },
+    {
+      "i": 5,
+      "p": "I",
+      "text": "D’accord. Et il le met dans quel coffre, là ?",
+      "jeu": "Un sourire à peine audible. Elle attend qu'il regarde.",
+      "expression": {
+        "debut": "contenu",
+        "fin": "ironique",
+        "dose": 54,
+        "pivot": "Et"
+      },
+      "ton": "ironique"
+    },
+    {
+      "i": 6,
+      "p": "L",
+      "text": "Quel coffre ?",
+      "jeu": "Léo vient de comprendre. Il se tourne vers la fenêtre.",
+      "expression": {
+        "debut": "doute",
+        "fin": "peur",
+        "dose": 56,
+        "pivot": "coffre"
+      },
+      "ton": "doute"
+    },
+    {
+      "i": 7,
+      "p": "L",
+      "text": "Max !",
+      "jeu": "Il appelle franchement depuis la fenêtre.",
+      "expression": {
+        "debut": "appel",
+        "fin": "appel",
+        "dose": 82
+      },
+      "ton": "appel"
+    }
+  ]
+}

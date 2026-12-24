@@ -1,0 +1,14 @@
+{
+  "id": "L_05_jeu",
+  "p": "L",
+  "scene": "murmure",
+  "text": "Approche. Tu me promets de rien dire ?",
+  "model": "vox",
+  "ref": "portraits/essai_L_d1",
+  "sr": 48000,
+  "duration": 2.88,
+  "adapter": {
+    "run": "voix-fr",
+    "checkpoint": "best"
+  }
+}

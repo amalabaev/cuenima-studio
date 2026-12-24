@@ -1,0 +1,44 @@
+{
+  "title": "La coupe de cheveux · deux langues",
+  "scene": "bureau",
+  "context": "Léo se moque de la nouvelle coupe d’Inès. Il réalise un peu tard qui tenait les ciseaux.",
+  "personnages": {
+    "I": "Inès",
+    "L": "Léo",
+    "M": "Mamie"
+  },
+  "casting": {
+    "I": "jour",
+    "L": "proche",
+    "M": "malice"
+  },
+  "lines": [
+    {
+      "p": "L",
+      "language": "en",
+      "text": "Bold haircut. Wait, you did it yourself?",
+      "expression": {
+        "debut": "ironique",
+        "fin": "excuse",
+        "pivot": "Wait",
+        "accent": "Bold",
+        "dose": 70
+      },
+      "direction_bank": "en-wry",
+      "core_takes": 0,
+      "core_seed": 200085,
+      "core_voice": "leo"
+    },
+    {
+      "p": "I",
+      "text": "C’est toi qui me l’as faite. Hier soir.",
+      "expression": {
+        "debut": "contenu",
+        "fin": "froid",
+        "pivot": "Hier",
+        "dose": 60
+      },
+      "gap": 0.38
+    }
+  ]
+}

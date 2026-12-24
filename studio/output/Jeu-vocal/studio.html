@@ -1,0 +1,162 @@
+<!doctype html><html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Écrire et jouer • Cuenima Studio</title>
+<link rel="stylesheet" href="interface/styles.css"><link rel="stylesheet" href="interface/atelier.css">
+<link rel="stylesheet" href="interface/conduite.css">
+<link rel="stylesheet" href="interface/intonation.css">
+<link rel="stylesheet" href="interface/partenaire.css">
+<link rel="stylesheet" href="interface/gamme.css">
+<link rel="stylesheet" href="interface/core.css">
+<script src="interface/distribution.js"></script><script src="interface/scenarios.js"></script><script src="interface/exemples_jeu.js" defer></script><script src="interface/gamme.js" defer></script><script src="interface/conduite.js" defer></script><script src="interface/audition.js" defer></script><script src="interface/intonation.js" defer></script><script src="interface/partenaire.js" defer></script><script src="interface/montage.js" defer></script>
+<script src="interface/cabine.js" defer></script>
+<script src="interface/core.js" defer></script>
+<script src="interface/studio.js" defer></script>
+</head>
+<body>
+<header class="barre">
+ <div class="coiffe"><a href="studio.html" class="identite"><span class="marque" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Cuenima Studio</a><span class="separe"></span><span class="etiquette">Atelier local</span></div>
+ <nav id="outils" aria-label="Outils"><button id="stop" type="button" hidden>Fermer le studio</button></nav>
+</header>
+<main id="atelier">
+ <div class="haut"><div><div class="etiquette terre" id="mode">Écriture</div><h1>Faire jouer un dialogue</h1></div>
+ <div class="actions"><button type="button" class="second" id="importer">Ouvrir un texte</button><input type="file" accept=".json,.txt" hidden id="source">
+ <button type="button" class="second" id="sauver">Enregistrer le texte</button></div></div>
+ <p id="intro">Écris les mots à prononcer, puis indique ce que le personnage veut faire entendre. Chaque rendu crée son propre dossier.</p>
+ <div id="fichier" hidden><strong>Tu es dans l’éditeur hors ligne.</strong> Pour une première écoute sur processeur, ouvre <strong>Demarrer la maquette.cmd</strong> à la racine du kit. Le premier lancement télécharge 540,4 Mo. Pour produire les voix sur cette machine, ouvre <strong>Demarrer le studio.cmd</strong> à la racine du kit, après l’installation des moteurs. Tu peux enregistrer ton texte ici et le rouvrir dans le studio. Le lancement du moteur ne demande ni compte ni abonnement.</div>
+ <div id="avertir" role="alert" hidden></div>
+ <div class="taches" id="menu"><button type="button" aria-selected="true" id="auteur">Écriture</button><button type="button" id="ecouter" aria-selected="false">Prises et montage</button><div class="spacer"></div><label for="liste" class="screen">Créations</label><select id="liste" title="Créations enregistrées"><option value="">Mes créations</option></select></div>
+ <details id="cabine" hidden>
+  <summary>Faire écouter deux versions à l’aveugle</summary>
+  <div class="cab-flex"><p class="aide">Choisis deux montages déjà enregistrés. Les changements en attente restent dans l’éditeur. L’ordre des deux sons est tiré au sort à chaque ouverture.</p><button type="button" class="lien" id="cab-maj">Actualiser la liste</button></div>
+  <div class="cab-choix">
+   <label class="champ">Version 1<select id="cab-a"></select></label>
+   <label class="champ">Version 2<select id="cab-b"></select></label>
+   <label class="champ">Écoute<select id="cab-piste"><option value="Voix">Voix seules</option><option value="Mix">Mix complet</option></select></label>
+  </div>
+  <p class="aide" id="cab-notice">Voix seules en mono. Les niveaux de parole sont rapprochés pour faciliter la comparaison.</p>
+  <div class="actions"><button type="button" class="primary" id="cab-creer">Créer la page d’écoute</button>
+   <button type="button" class="second" id="cab-avis">Lire les avis reçus</button>
+   <input type="file" id="cab-fichiers" hidden accept=".json,application/json" multiple>
+  </div>
+  <p class="aide">Le fichier HTML contient les deux bandes sonores entières, y compris les enregistrements ajoutés. Elles peuvent en être extraites. Aucun envoi automatique. Si tu le partages, demande les réponses au format JSON.</p>
+  <div id="cab-msg" role="status" class="aide"></div>
+  <div id="cab-fiches"></div>
+ </details>
+ <div id="edition">
+ <form id="formulaire">
+ <div class="principal">
+   <div class="ligne"><label class="champ">Titre<input required id="title" maxlength="95" name="title"></label>
+   <label class="champ">Lieu<select id="lieu"><option value="cuisine">Cuisine</option><option value="cafe">Café</option><option value="wagon">Wagon</option><option value="bureau">Bureau</option><option value="gare">Hall de gare</option><option value="chambre">Chambre de nuit</option><option value="hall">Hall d’immeuble</option><option value="jardin">Jardin</option><option value="sec">Voix seules</option></select></label></div>
+   <label class="champ">Ce qui se passe dans la scène<textarea id="context" name="context" rows="2" maxlength="650" placeholder="Pourquoi cette discussion a-t-elle lieu ?"></textarea></label>
+   <div id="mix-general"></div>
+   <details class="interpretes"><summary>Distribution <span id="nbvoix"></span></summary>
+    <p class="aide">Donne un nom à chaque rôle et essaie les voix. L’extrait présente le timbre de départ. Le dialogue et les émotions le feront varier.</p>
+    <div id="profils"></div><audio hidden id="apercu-voix" preload="none"></audio>
+   </details>
+   <details id="creervoix" class="interpretes" hidden><summary>Inventer une voix <span id="fab-infos"> · sans enregistrement</span></summary><p class="aide">Pour inventer un timbre, préparer le profil <b>tout</b> du kit. Les dix voix de départ sont accessibles avec le profil <b>studio</b>.</p>
+    <p class="aide">Décris un personnage de fiction. Qwen et VoxCPM2 en proposent deux lectures chacun. Les voix peuvent s’écarter de la description. Écoute-les avant d’en choisir une.</p>
+    <div class="ligne"><label class="champ">Rôle destinataire<select id="fab-role"><option value="I">I</option><option value="L">L</option><option value="M">M</option></select></label><label class="champ">Auditions de cette machine<select id="fab-liste"><option value="">À découvrir</option></select></label></div>
+    <label class="champ">Timbre, attitude et façon de parler<textarea id="fab-note" rows="3" maxlength="254">Une femme de trente ans, français de France, une voix chaude au grain léger. Elle retient un fou rire et tente de garder son sérieux devant un ami.</textarea></label>
+    <label class="champ">Phrase à jouer · sept mots minimum<textarea id="fab-texte" rows="2" maxlength="119">Non mais regarde sa tête… Attends, tu lui as vraiment dit ça ?</textarea></label>
+    <div class="ligne"><button id="fab-go" type="button" class="primary">Créer quatre voix</button><button id="fab-pause" type="button" class="second" hidden>Suspendre</button><button type="button" id="fab-reprise" hidden class="second">Reprendre</button><span role="status" id="fab-etat" class="aide"></span></div>
+    <progress id="fab-barre" max="100" value="0" hidden></progress>
+    <div id="fab-contenu" hidden><p id="fab-phrase"></p><div id="fab-auditions"></div>
+     <div class="ligne" id="fab-final"><label class="champ">Nom dans la distribution<input id="fab-nom" type="text" maxlength="32" placeholder="Par exemple, Nadia"></label>
+      <button type="button" id="fab-ok" class="second">Ajouter et attribuer au rôle</button></div>
+     <p class="aide">La voix restera sur cette machine pour les scènes suivantes. Choisis une prise qui respecte le texte, sans syllabes en trop. Les alertes automatiques peuvent se tromper.</p>
+    </div>
+   </details>
+   <section id="pupitre" aria-label="Essayer le dialogue" hidden>
+    <div class="essai-haut">
+     <button type="button" class="second" id="pre-lire"><span aria-hidden="true">▷</span> Écoute rapide</button>
+     <button type="button" class="second" id="pre-pause" hidden>Interrompre</button>
+     <button type="button" class="lien" id="jeu-proposer">Suggérer un jeu</button>
+     <button type="button" class="lien" id="jeu-masquer" hidden>Masquer les conseils</button>
+    </div>
+    <p id="jeu-info" role="status" class="aide" hidden></p>
+    <details class="affiner">
+     <summary>Voix de travail · sur processeur</summary>
+     <p class="aide">Pour travailler la durée et les enchaînements avant le rendu. Les voix et le jeu seront différents dans la version finale. Les WAV que tu ajoutes sont déjà pris en compte.</p>
+     <div id="pre-voix"></div>
+     <label class="champ">Lecture<select id="piste-variante"><option value="0">Première</option><option value="1">Deuxième</option><option value="2">Troisième</option><option value="3">Quatrième</option></select></label>
+    </details>
+    <details id="hist-pre" class="affiner">
+     <summary>Retrouver une écoute récente</summary>
+     <p class="aide">Les 24 dernières écoutes disponibles sur cet ordinateur. Pour conserver les voix, exporte le son avant de nettoyer le cache.</p>
+     <label class="champ">Séance<select id="hist-select"></select></label>
+     <p class="aide" id="hist-detail" hidden></p>
+     <audio controls preload="none" id="hist-audio" hidden></audio>
+     <div class="actions-maquette">
+      <button type="button" id="hist-texte" class="second petit" hidden>Rouvrir le texte</button>
+      <button type="button" id="hist-sortie" class="second petit" hidden>Exporter cette écoute</button>
+      <button type="button" id="hist-ouvrir" class="lien petit" hidden>Ouvrir le dossier</button>
+      <button type="button" id="hist-relire" class="lien petit">Actualiser la liste</button>
+     </div>
+     <p class="aide" id="hist-note" role="status" hidden></p>
+    </details>
+    <progress id="pre-barre" max="100" value="0" hidden></progress>
+    <p class="aide" id="pre-note" role="status" hidden></p>
+    <p id="pre-different" hidden>Le texte ou les réglages ont changé depuis cette écoute.</p>
+    <audio controls preload="metadata" id="pre-bande" hidden></audio>
+    <p id="pre-son" class="aide" hidden></p>
+    <div id="pre-rendu" hidden>
+     <div class="actions-maquette">
+      <button id="pre-mix" type="button" class="raccourci">▷ Lecture complète</button>
+      <button id="pre-export" type="button" class="second petit" hidden>Exporter la maquette</button>
+      <button id="pre-dossier" type="button" class="lien petit" hidden>Ouvrir le dossier</button>
+     </div>
+     <p class="aide" id="pre-sortie" hidden role="status"></p>
+     <details class="affiner"><summary>Écouter ligne par ligne</summary><div id="pre-lignes"></div></details>
+    </div>
+   </section>
+   <div class="haut mini"><h2>Les répliques</h2><div class="ligne"><button type="button" id="core-demo" class="raccourci">Essayer l’anglais · Core 0.2</button><button type="button" id="effacer" class="lien">Page blanche</button></div></div>
+   <p class="core-info" role="status" id="core-note" hidden></p>
+   <div id="repliques"></div>
+   <button type="button" class="second large" id="ajouter">＋ &nbsp;Ajouter une réplique</button>
+ </div>
+ <aside class="regie">
+   <div class="etiquette">Réalisation</div>
+   <label class="champ mode-generation">Mode de génération<select id="preset"><option value="jeu" selected>Jeu dirigé · Qwen</option><option value="core">Core 0.2 · FR + EN</option><option value="rapide">Une prise rapide</option><option value="voix">Distribution mixte</option><option value="qwen">Qwen seul</option><option value="vox">VoxCPM2 adapté</option><option value="complet">Répétition complète</option></select></label>
+   <p class="aide" id="note"></p>
+   <label id="plus-jeu-case" class="refaire" hidden><input type="checkbox" id="plus-jeu">Chercher un autre jeu aux moments clés</label>
+   <div id="reprendre-choix" hidden><label class="refaire"><input type="checkbox" id="garder" checked>Garder les prises inchangées</label><p id="resume-reprise" class="aide"></p><div id="raccords" class="idee" aria-live="polite" hidden></div></div>
+   <div class="seuil"><output id="taille"></output><span id="essais"></span></div>
+   <button class="primary large" id="go" type="submit">Créer les voix</button>
+   <div class="aide note-moteur">Un seul moteur tourne à la fois. Les prises sont créées sur ton PC, dans le dossier du projet.</div>
+   <p class="aide note-legere" hidden>La maquette utilise les voix de travail ou tes WAV. Tu peux exporter le mix, les pistes par rôle, les sous-titres et des bouches provisoires pour Blender.</p>
+   <details><summary>Bien diriger les voix</summary>
+    <p>Core propose automatiquement quatre prises pour une réplique courte. Choisis une seule émotion à 25 % ou plus sur une phrase de cinq mots et 44 caractères maximum, sans mot accentué. Le jeu naturel, le rire et le sanglot conservent une seule prise.</p>
+    <p>Essaie « Tu savais ? » dans le menu des exemples. Tu peux choisir « 1 seule prise » pour réduire le temps de calcul. Au montage, ouvre les repères de chaque prise pour voir si le modèle facultatif de calage anglais a pu retrouver les mots dans le son.</p>
+    <p>Le dialogue doit pouvoir être lu tel quel. Écris les chiffres en lettres et sépare les longues phrases.</p>
+    <p>« Elle répond avec un grand sourire pour cacher qu’elle est vexée » peut être plus utile que « souriante ».</p>
+    <p>Avec « Émotion », dirige le début et la fin d’une phrase. Pour changer de ton en cours de route, écris un mot qui n’apparaît qu’une fois. Écoute la bascule avant de retenir la prise.</p>
+    <p>Le bouton « WAV » remplace une réplique par ton propre enregistrement. Il doit correspondre aux mots écrits et durer entre 0,15 et 24 secondes, en mono ou stéréo PCM, jusqu’à 24 Mio. La voix ne sert pas à l’entraînement.</p>
+    <p>Déplie les réglages pour fixer une intention, choisir le moment de la réponse, déplacer le personnage ou appuyer sur un mot. L’amorce, si elle est utilisée, est jouée avant la réplique, puis coupée.</p>
+    <p>Avec « Distribution mixte », les deux moteurs peuvent donner des timbres différents. Essaie les prises alternatives dans le montage pour harmoniser un rôle.</p></details>
+   <button class="lien" type="button" id="exemple">Recharger l’exemple</button>
+ </aside>
+ </form>
+ </div>
+ <section id="production" hidden>
+  <div class="haut mini"><h2 id="nom-projet">Aucune création pour l’instant</h2><button type="button" id="rouvrir" class="second" hidden>Reprendre le texte</button></div>
+  <section class="progress" aria-live="polite"><progress max="100" value="0" id="barre"></progress><p id="status"></p><p id="temperature" class="aide" hidden></p><button type="button" class="second" id="suspendre" hidden>Suspendre après la prise</button><button type="button" class="second" id="reprise" hidden>Reprendre le rendu</button></section>
+  <div id="resultat" hidden>
+   <div class="ecoute-studio"><div id="entete-mix" class="etiquette">Mixage</div><audio controls preload="metadata" id="bande"></audio>
+   <div class="actions"><button type="button" id="retour-mix">Mix</button><button type="button" id="sec">Voix seules</button><button type="button" id="dossier">Ouvrir le dossier</button></div>
+   <div class="actions" id="barre-solo"><label for="solo-role">Un seul rôle</label><select id="solo-role" aria-label="Écouter un seul rôle"></select>
+    <button type="button" id="solo-avant" title="Écouter ses répliques du dernier montage sans ambiance">Avant</button>
+    <button type="button" id="solo-apres" title="Écouter ses prises actuelles avant d’enregistrer">Mes choix</button></div>
+    <div id="suivi-solo" hidden><span id="ligne-solo"></span><button type="button" id="aller-solo">Ajuster</button></div></div>
+   <section id="retouche" aria-label="Régler un échange" hidden></section>
+   <div class="haut mini"><h2>Les prises de la scène</h2><button class="second" type="button" id="exporter" title="Enregistre le montage ici et archive le précédent dans Versions">Actualiser ce montage</button></div>
+   <details class="affiner"><summary>Comparer les prises et les voix</summary><p class="aide">Pour vérifier qu’un personnage garde la même voix, écoute son rôle seul. « Avant » reprend les prises du dernier montage et « Mes choix » joue ta sélection. Les volumes sont équilibrés, les silences raccourcis. « Ajuster » retrouve la réplique en cours.</p><p class="aide">« En contexte » joue la prise et ses voisines, avec les délais et les niveaux choisis. Cet aperçu sans décor précède le mix final. Les repères orange attirent l’attention sur une prise à vérifier. Tu peux changer de prise, de délai ou de volume sans relancer les modèles. Le mix précédent reste dans le sous-dossier Versions.</p></details>
+   <details id="partenaire" hidden><summary>Réactions du partenaire</summary>
+    <p class="aide">Ces repères concernent le dernier mix enregistré. Écoute le passage avant de choisir si ton personnage réagit. Pour les silences, le mot et le délai peuvent servir de point de départ pour « Signe d’écoute ». Une pause courte suffit souvent pour un simple regard. Le modèle ne sait pas qui est à l’écran.</p>
+    <div id="propositions"></div>
+   </details>
+   <div id="prises"></div>
+  </div>
+ </section>
+ <footer>Cuenima Studio <span>·</span> Session privée <span>·</span> Aucun enregistrement envoyé en ligne</footer>
+</main></body></html>

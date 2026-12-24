@@ -1,0 +1,5 @@
+# Preserve upstream files and the exact timeline bytes verified by Partenaire.json.
+extension/** -text
+example/** -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+*.png binary
+*.wav binary

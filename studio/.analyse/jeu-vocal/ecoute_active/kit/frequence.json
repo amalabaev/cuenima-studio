@@ -1,0 +1,29 @@
+{
+ "changes": "Estimation de la densité des marques brèves par seconde admissible.",
+ "constant": {
+  "kind": "constant",
+  "rate": 0.02399577
+ },
+ "licence": "CC BY-SA 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "model": {
+  "beta": [
+   -3.684881583,
+   0.456071428,
+   -0.767236738,
+   -1.5558468,
+   1.478210989
+  ],
+  "features": [
+   "constante",
+   "duree",
+   "duree_breve",
+   "proportion_admissible",
+   "debit"
+  ],
+  "kind": "duree",
+  "penalty": 2.0
+ },
+ "revision": "47cb4ec3437ef5497b6092b8c6d1e0b5b1d86dc0",
+ "source": "Hunter et al. (2024), SUMM-RE, LPL Aix-Marseille et LINAGORA. https://huggingface.co/datasets/linagora/SUMM-RE"
+}

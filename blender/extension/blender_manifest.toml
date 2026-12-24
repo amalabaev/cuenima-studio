@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+id = "cuenima_studio"
+version = "1.2.0"
+name = "Cuenima Studio"
+tagline = "Animez les bouches et les regards au rythme du dialogue français"
+maintainer = "Cuenima Studio"
+type = "add-on"
+tags = ["Animation", "Import-Export"]
+blender_version_min = "4.5.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Lire le dialogue local, le mix, les découpes et les décors"
+

@@ -1,0 +1,38 @@
+{
+ "licence": "CC BY-SA 4.0",
+ "source": "Hunter et al. 2024, SUMM-RE (LINAGORA), https://huggingface.co/datasets/linagora/SUMM-RE",
+ "revision": "47cb4ec3437ef5497b6092b8c6d1e0b5b1d86dc0",
+ "transformation": "Mesures agrégées du contraste des sommets d’enveloppe. Voix relatives et énergie à 160–2 700 Hz.",
+ "n": 617,
+ "locuteurs": 31,
+ "groupes": [
+  {
+   "min": 4,
+   "max": 5,
+   "n": 129,
+   "p40_db": 4.63558,
+   "p50_db": 4.97636
+  },
+  {
+   "min": 6,
+   "max": 8,
+   "n": 203,
+   "p40_db": 5.34525,
+   "p50_db": 5.91993
+  },
+  {
+   "min": 9,
+   "max": 12,
+   "n": 143,
+   "p40_db": 6.29063,
+   "p50_db": 7.02263
+  },
+  {
+   "min": 13,
+   "max": 10000,
+   "n": 142,
+   "p40_db": 6.77089,
+   "p50_db": 7.12369
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+/* Choix d’une réponse en contexte. */
+#retouche .pr-partenaire{background:#f6f8f2;color:#223e39;border:1px solid #c3d5ca;border-radius:12px;min-width:0}
+#retouche .pr-partenaire>summary{cursor:pointer;padding:11px 14px;border:none;line-height:1.4;font-size:15px;overflow-wrap:anywhere}
+#retouche .pr-partenaire[open]>summary{border-bottom:1px solid #d1e0d5}
+.pr-corps{display:grid;padding:14px;gap:11px;min-width:0}
+.pr-corps>*{min-width:0;overflow-wrap:anywhere}
+.pr-corps p{margin:0;line-height:1.45}
+.pr-precision,.pr-resultat,.pr-delai{font-size:14px}
+.pr-precision{color:#52655c}
+.pr-resultat{color:#124e40;font-weight:650}
+.pr-resultat:empty{display:none}
+.pr-haut{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pr-texte{font-weight:650;font-size:16px;flex:1 1 280px}
+#retouche .pr-ecouter{border:1px solid #c3d5ca;border-radius:9px;padding:8px 14px;background:#fffcf3;color:#13574b;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;height:auto}
+.pr-label{display:grid;align-items:center;grid-template-columns:auto minmax(130px,288px);gap:12px;font-size:14px;font-weight:700;justify-content:start}
+#retouche .pr-delai{display:flex;align-items:center;gap:9px;line-height:1.33;cursor:pointer}
+#retouche .pr-delai input{width:18px;height:18px;flex:none;accent-color:#14584c}
+.pr-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#retouche .pr-choix{display:grid;border-radius:10px;line-height:1.4;min-width:0;max-width:100%;white-space:normal;height:auto;background:#fffdf6;border:1px solid #bfcec4;color:#184c44;gap:3px;text-align:left;padding:12px;align-content:start}
+.pr-choix:focus-visible,.pr-choix:hover{box-shadow:inset 0 0 0 1px #326758}
+#retouche .pr-choix[aria-pressed=true]{background:#dcefe4;border-color:#155e4e;box-shadow:inset 0 0 0 1px #155e4e}
+.pr-choix>*{overflow-wrap:anywhere}
+.pr-titre{font-size:15px}
+.pr-indication{font-weight:600;font-size:14px}
+.pr-depart{font-weight:400;font-size:13px;color:#49655d}
+#retouche .pr-corps [hidden]{display:none}
+@media(max-width:740px){
+ .pr-corps{padding:10px}
+ .pr-options,.pr-label{grid-template-columns:minmax(0,1fr);gap:6px}
+ #retouche .pr-choix{padding:10px}
+}
+
+#retouche .pr-ecart{margin:0;padding:10px 13px;border-radius:6px;background:#fff2d8;color:#754421;line-height:1.48;font-size:14px;overflow-wrap:anywhere;border-left:3px solid #bc713b}

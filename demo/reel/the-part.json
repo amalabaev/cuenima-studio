@@ -1,0 +1,86 @@
+{
+  "title": "The Part",
+  "scene": "bureau",
+  "context": "June téléphone à Leo après son premier casting. Il se voit déjà en tête d’affiche.",
+  "personnages": {
+    "I": "June",
+    "L": "Leo",
+    "M": "Mamie"
+  },
+  "casting": {
+    "I": "jour",
+    "L": "proche",
+    "M": "malice"
+  },
+  "lines": [
+    {
+      "p": "I",
+      "text": "You got the part!",
+      "language": "en",
+      "direction_bank": "en",
+      "core_voice": "june",
+      "expression": {
+        "debut": "enthousiasme",
+        "fin": "enthousiasme",
+        "dose": 65
+      },
+      "core_seed": 62079
+    },
+    {
+      "p": "L",
+      "text": "Are you sure?",
+      "language": "en",
+      "direction_bank": "en",
+      "core_voice": "leo",
+      "expression": {
+        "debut": "doute",
+        "fin": "doute",
+        "dose": 62
+      },
+      "core_seed": 33852,
+      "gap": 0.21
+    },
+    {
+      "p": "I",
+      "text": "Of course.",
+      "language": "en",
+      "direction_bank": "en",
+      "core_voice": "june",
+      "expression": {
+        "debut": "ironique",
+        "fin": "ironique",
+        "dose": 65
+      },
+      "core_seed": 11323,
+      "gap": 0.18
+    },
+    {
+      "p": "L",
+      "text": "How many lines?",
+      "language": "en",
+      "direction_bank": "en",
+      "core_voice": "leo",
+      "expression": {
+        "debut": "enthousiasme",
+        "fin": "enthousiasme",
+        "dose": 73
+      },
+      "core_seed": 8137,
+      "gap": 0.17
+    },
+    {
+      "p": "I",
+      "text": "You're a palm tree.",
+      "language": "en",
+      "direction_bank": "en",
+      "core_voice": "june",
+      "expression": {
+        "debut": "ironique",
+        "fin": "ironique",
+        "dose": 48
+      },
+      "core_seed": 57811,
+      "gap": 0.47
+    }
+  ]
+}

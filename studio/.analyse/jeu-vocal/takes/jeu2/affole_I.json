@@ -1,0 +1,10 @@
+{
+  "id": "affole_I",
+  "p": "I",
+  "scene": "jeu2",
+  "text": "Bah oui, on a dit qu'on le ferait ensemble.",
+  "model": "qwen",
+  "ref": "portraits/essai_I_v1",
+  "sr": 24000,
+  "duration": 2.48
+}

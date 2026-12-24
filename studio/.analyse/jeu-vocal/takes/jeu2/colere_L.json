@@ -1,0 +1,10 @@
+{
+  "id": "colere_L",
+  "p": "L",
+  "scene": "jeu2",
+  "text": "J'avais jamais vu ça de ma vie.",
+  "model": "qwen",
+  "ref": "portraits/essai_L_d1",
+  "sr": 24000,
+  "duration": 1.68
+}

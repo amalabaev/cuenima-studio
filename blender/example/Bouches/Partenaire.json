@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "convention": "Une seconde vaut 48 000 échantillons. Première image numérotée 1. Chaque proposition est indépendante. Aucun son ajouté.",
+  "items": [
+    {
+      "i": 3,
+      "personnage": "L",
+      "parole": "I",
+      "t": 3.464917,
+      "echantillon": 166316,
+      "type": "regard",
+      "zone": [
+        3.3395,
+        3.662
+      ],
+      "image24": 84,
+      "image30": 105,
+      "mot": "ta"
+    },
+    {
+      "i": 5,
+      "personnage": "L",
+      "parole": "I",
+      "t": 6.798438,
+      "echantillon": 326325,
+      "type": "regard",
+      "zone": [
+        6.702,
+        6.972
+      ],
+      "image24": 164,
+      "image30": 205,
+      "mot": "le"
+    }
+  ],
+  "chronologies": {
+    "timeline.json": "e833a075f14910ba1573e45478d35c7e4bf8a9d76dc2e9742e20b33dc68b8217",
+    "timeline-30.json": "619339f7c5546dba709c8b23b769857975d115b1406776dea3bdea3412cb9584"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Tu savais ? · Répliques courtes",
+  "scene": "cuisine",
+  "context": "Inès vient de découvrir le secret. Sa colocataire June le connaissait depuis le début.",
+  "personnages": {
+    "I": "Inès",
+    "L": "June",
+    "M": "Mamie"
+  },
+  "casting": {
+    "I": "jour",
+    "L": "proche",
+    "M": "malice"
+  },
+  "lines": [
+    {
+      "p": "I",
+      "text": "Tu savais ?",
+      "expression": {
+        "debut": "surprise",
+        "fin": "surprise",
+        "dose": 70
+      },
+      "core_seed": 14389
+    },
+    {
+      "p": "L",
+      "text": "Of course.",
+      "language": "en",
+      "direction_bank": "en",
+      "core_voice": "june",
+      "expression": {
+        "debut": "ironique",
+        "fin": "ironique",
+        "dose": 65
+      },
+      "core_seed": 11323,
+      "gap": 0.35
+    }
+  ]
+}

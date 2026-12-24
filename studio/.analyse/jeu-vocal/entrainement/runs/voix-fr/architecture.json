@@ -1,0 +1,29 @@
+{
+  "native": {
+    "enable_lm": true,
+    "enable_dit": true,
+    "enable_proj": false,
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "target_modules_lm": [
+      "q_proj",
+      "v_proj"
+    ],
+    "target_modules_dit": [
+      "q_proj",
+      "v_proj"
+    ],
+    "target_proj_modules": [
+      "enc_to_lm_proj",
+      "lm_to_dit_proj",
+      "res_to_dit_proj",
+      "fusion_concat_proj"
+    ]
+  },
+  "tails": {
+    "base_lm": 4,
+    "residual_lm": 8,
+    "feat_decoder.estimator.decoder": 6
+  }
+}

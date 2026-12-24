@@ -1,0 +1,10 @@
+{
+  "id": "rire_L",
+  "p": "L",
+  "scene": "jeu2",
+  "text": "Ah oui, je vois ce que tu veux dire.",
+  "model": "qwen",
+  "ref": "portraits/essai_L_d1",
+  "sr": 24000,
+  "duration": 3.12004
+}

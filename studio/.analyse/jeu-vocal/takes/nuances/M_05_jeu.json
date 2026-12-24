@@ -1,0 +1,14 @@
+{
+  "id": "M_05_jeu",
+  "p": "M",
+  "scene": "nuances",
+  "text": "Je sais pas… J'aurais bien voulu lui dire au revoir, quand même.",
+  "model": "vox",
+  "ref": "age/mamie_07_v",
+  "sr": 48000,
+  "duration": 4.0,
+  "adapter": {
+    "run": "voix-fr",
+    "checkpoint": "best"
+  }
+}

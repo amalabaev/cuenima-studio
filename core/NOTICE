@@ -1,0 +1,23 @@
+Cuenima Core
+Copyright 2026 Cuenima contributors
+
+The software, technical documentation and Cuenima's rights in the
+direction banks and preference coefficients are offered under Apache
+License 2.0. Keep the license and relevant notices when redistributing.
+Mark changes to modified files.
+The Cuenima name and logos are not licensed as marks.
+
+The French duration profile cuenima_core/poids_debit.json is a separate
+CC BY-SA 4.0 adaptation of SUMM-RE by the Laboratoire Parole et Langage,
+Aix-Marseille Université and LINAGORA, ANR-20-CE23-0017.
+The project fitted a duration regression and intervals from selected,
+annotated segments. Retain the full attribution and change history in
+cuenima_core/NOTICE.md, link the license, indicate your modifications and
+share adaptations of the profile under the same terms.
+https://huggingface.co/datasets/linagora/SUMM-RE
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The direction bank was computed using Qwen3-TTS VoiceDesign by the Qwen
+team. The preference coefficients use features of synthetic performances
+from Qwen3-TTS Base. Qwen models and recorded speech are excluded.
+The separate listening samples in the Git checkout have their own credits.

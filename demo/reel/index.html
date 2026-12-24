@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cuenima Studio · The Part</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="logo" href="https://github.com/amalabaev/cuenima-studio">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="20" fill="#ff805f"/>
+        <path d="M8 19v3m6-9v15m6-20v24m6-17v10m6-8v5" stroke="#142338" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>Cuenima Studio
+    </a>
+    <div class="lang"><button id="en" lang="en" aria-pressed="true">EN</button><button id="fr" lang="fr" aria-pressed="false">FR</button></div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1 data-fr="Une scène, deux lectures.">One scene, two readings.</h1>
+      <span class="tag">BLENDER &nbsp; / &nbsp; 0.2 ALPHA</span>
+    </div>
+    <div class="theater">
+      <div class="screen">
+        <video id="film" playsinline controls preload="metadata" poster="the-part.jpg" src="the-part.mp4"></video>
+      </div>
+      <aside>
+        <div class="list" aria-label="Videos">
+          <button data-film="the-part" aria-pressed="true"><small>01</small>The Part <small>0:12</small></button>
+          <button data-film="telephone"><small>02</small><span data-fr="Le téléphone">On speaker</span><small>0:09</small></button>
+          <button data-film="lip-sync"><small>03</small><span data-fr="Avant / après">Lip sync</span><small>0:09</small></button>
+          <button data-film="close-up"><small>04</small><span data-fr="Gros plan">Close-up</span><small>0:09</small></button>
+        </div>
+        <p id="note" aria-live="polite">June has news for Leo. Compare the first takes with Studio’s picks in the second half.</p>
+        <div id="speed" hidden>
+          <button id="slow" aria-pressed="false">0.25×</button>
+          <button data-frame="38">F · phone</button>
+          <button data-frame="152">M · me</button>
+        </div>
+        <a id="script" href="the-part.json" download data-fr="Télécharger le script ↓">Download the script ↓</a>
+      </aside>
+    </div>
+    <noscript><a href="telephone.mp4">On speaker</a> · <a href="lip-sync.mp4">Lip sync</a> · <a href="close-up.mp4">Close-up</a></noscript>
+    <div class="listen">
+      <section>
+        <h2 data-fr="Tu garderais quelle prise ?">Which take would you keep?</h2>
+        <p data-fr="Écoute la première prise, puis celle retenue par Studio. Lance le montage ou choisis une réplique.">First take, then Studio’s pick. Play all seven pairs or select a line.</p>
+        <audio id="pairs" preload="metadata" controls src="short-replies.wav"></audio>
+        <div id="lines"></div>
+      </section>
+      <section>
+        <h2 data-fr="Changer d’intention">A different direction</h2>
+        <p data-fr="Ada oublie un anniversaire. Maya confie un secret. Pour chaque phrase, la deuxième prise change de direction et de graine aléatoire.">Ada forgets a birthday. Maya shares a secret. For each line the second reading changes both direction and random seed.</p>
+        <audio id="retakes" controls preload="metadata" src="direction.wav"></audio>
+        <p class="quote">“I forgot your birthday.” <small>Ada</small><br>“Keep it between us.” <small>Maya</small></p>
+        <p data-fr="L’écart reste discret chez Maya. L’ironie de Ben dépend aussi du contexte. Ces extraits choisis utilisent des voix de synthèse.">Maya’s change is subtle. Ben’s irony also depends on context. These are selected examples with synthetic voices.</p>
+        <a id="more" href="../index.html" data-fr="Écouter les 16 extraits français →">16 more samples in French →</a>
+      </section>
+    </div>
+    <p role="status" id="status"></p>
+  </main>
+  <footer>
+    <span>© Cuenima contributors · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+    <span><a href="https://github.com/amalabaev/cuenima-studio/blob/v0.2.0-alpha.2/demo/README.md#studio-02-reel" data-fr="Crédits et réglages">Credits and settings</a>
+    · <a href="https://github.com/amalabaev/cuenima-studio/releases/tag/v0.2.0-alpha.2" data-fr="Télécharger Studio">Get Studio</a></span>
+  </footer>
+</body>
+</html>

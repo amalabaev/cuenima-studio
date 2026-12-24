@@ -1,0 +1,137 @@
+{
+ "licence": "CC BY-SA 4.0",
+ "source": "Hunter et al., SUMM-RE (LINAGORA). https://huggingface.co/datasets/linagora/SUMM-RE",
+ "revision": "47cb4ec3437ef5497b6092b8c6d1e0b5b1d86dc0",
+ "transformations": "Régression de repères temporels et logistique pondérée de classement par paires, avec prises VoxCPM2 locales.",
+ "variables": [
+  "noyaux_s",
+  "intervalle_ms",
+  "variabilite_npvi",
+  "contraste_accents_db",
+  "ecart_accents_db",
+  "diversite_enveloppe",
+  "pause_max_ms",
+  "part_pause",
+  "ambitus_demi_tons",
+  "mouvement_70ms",
+  "elan_70ms",
+  "pas_accents_demi_tons",
+  "debit_texte_estime"
+ ],
+ "centres": [
+  [
+   1.45831905,
+   -0.13431461
+  ],
+  [
+   5.49044059,
+   0.03619375
+  ],
+  [
+   3.73425172,
+   0.06716241
+  ],
+  [
+   1.9183346,
+   0.20763088
+  ],
+  [
+   1.26625174,
+   -0.00506225
+  ],
+  [
+   0.74632313,
+   -0.01161058
+  ],
+  [
+   5.50372531,
+   0.42716084
+  ],
+  [
+   -1.59857508,
+   0.26011269
+  ],
+  [
+   1.7522439,
+   0.0190938
+  ],
+  [
+   -0.01334957,
+   -0.11887116
+  ],
+  [
+   0.92927339,
+   -0.10349598
+  ],
+  [
+   0.58299299,
+   -0.0284929
+  ],
+  [
+   1.92975625,
+   -0.03464053
+  ]
+ ],
+ "echelles": [
+  0.22087858,
+  0.18362373,
+  0.29236397,
+  0.34271937,
+  0.44400065,
+  0.06738286,
+  0.35831937,
+  0.43666535,
+  0.32036075,
+  0.3994435,
+  0.33799801,
+  0.50189856,
+  0.27355836
+ ],
+ "poids": [
+  0.5741255,
+  0.2613253,
+  0.6127875,
+  0.4226225,
+  0.2339039,
+  0.3346804,
+  0.0,
+  0.0,
+  0.4972353,
+  0.2006057,
+  0.507099,
+  0.0886912,
+  0.24,
+  0.0,
+  0.4252527,
+  0.3271438,
+  0.4353601,
+  0.2515675,
+  0.33827,
+  0.6200804,
+  0.1240736,
+  0.4013514,
+  0.0290586,
+  0.3440921,
+  0.1690795,
+  0.24
+ ],
+ "serie": {
+  "centre": 1.5639623,
+  "largeur": 1.8224069
+ },
+ "effectifs": {
+  "profil": 617,
+  "clips": {
+   "humain": 623,
+   "vox": 533
+  },
+  "paires": 10210,
+  "humains_distincts": 31,
+  "voix_synthetiques": 2
+ },
+ "details_ajustement": {
+  "penalisation": 0.022,
+  "perte": 0.4322339,
+  "iterations": 13
+ }
+}

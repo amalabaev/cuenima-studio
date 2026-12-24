@@ -1,0 +1,341 @@
+{
+  "id": "les-cles-du-velo",
+  "title": "Les clés du vélo",
+  "scene": "hall",
+  "context": "À la fenêtre du palier. Inès voit Max en bas. Léo cherche ses clés, certain d'avoir été très clair. Les deux réponses de Léo contiennent exactement les mêmes mots. Il rectifie d'abord le verbe puis le nom.",
+  "duration": 10.697,
+  "sr": 48000,
+  "lines": [
+    {
+      "i": 1,
+      "p": "I",
+      "name": "Inès",
+      "text": "T’as donné ton vélo à Max ?",
+      "jeu": "Une vraie question. Elle le voit dans la rue.",
+      "start": 0.237,
+      "end": 1.297,
+      "words": [
+        [
+          "t'as",
+          0.237,
+          0.3045
+        ],
+        [
+          "donné",
+          0.3045,
+          0.5145
+        ],
+        [
+          "ton",
+          0.5245,
+          0.6745
+        ],
+        [
+          "vélo",
+          0.6745,
+          0.8745
+        ],
+        [
+          "à",
+          0.8745,
+          0.9545
+        ],
+        [
+          "max",
+          0.9545,
+          1.297
+        ]
+      ],
+      "expression": {
+        "debut": "doute",
+        "fin": "doute",
+        "dose": 45
+      },
+      "direction": {
+        "ton": "doute",
+        "rythme": "coulé",
+        "entree": "départ"
+      }
+    },
+    {
+      "i": 2,
+      "p": "L",
+      "name": "Léo",
+      "text": "Je lui ai prêté mon vélo.",
+      "jeu": "Il corrige le verbe.",
+      "start": 1.427,
+      "end": 2.422,
+      "words": [
+        [
+          "je",
+          1.427,
+          1.5495
+        ],
+        [
+          "lui",
+          1.5495,
+          1.6895
+        ],
+        [
+          "ai",
+          1.6895,
+          1.7795
+        ],
+        [
+          "prêté",
+          1.7795,
+          2.0195
+        ],
+        [
+          "mon",
+          2.0195,
+          2.1495
+        ],
+        [
+          "vélo",
+          2.1495,
+          2.422
+        ]
+      ],
+      "expression": {
+        "debut": "conversation",
+        "fin": "conversation",
+        "dose": 0
+      },
+      "repere_appui": {
+        "t": 1.7795,
+        "fin": 2.0195,
+        "mot": "prêté",
+        "source": "mot"
+      },
+      "direction": {
+        "ton": "conversation",
+        "rythme": "coulé",
+        "entree": "enchaîné"
+      }
+    },
+    {
+      "i": 3,
+      "p": "I",
+      "name": "Inès",
+      "text": "Ah. Et ta voiture aussi ?",
+      "jeu": "Elle continue de regarder en bas.",
+      "start": 2.682,
+      "end": 4.412,
+      "words": [
+        [
+          "ah",
+          2.682,
+          2.8995
+        ],
+        [
+          "et",
+          3.2595,
+          3.4095
+        ],
+        [
+          "ta",
+          3.4195,
+          3.5595
+        ],
+        [
+          "voiture",
+          3.5595,
+          4.0095
+        ],
+        [
+          "aussi",
+          4.0195,
+          4.412
+        ]
+      ],
+      "expression": {
+        "debut": "surprise",
+        "fin": "doute",
+        "dose": 51,
+        "pivot": "Et"
+      },
+      "direction": {
+        "ton": "doute",
+        "rythme": "coulé",
+        "entree": "enchaîné"
+      }
+    },
+    {
+      "i": 4,
+      "p": "L",
+      "name": "Léo",
+      "text": "Je lui ai prêté mon vélo.",
+      "jeu": "Cette fois, il précise le véhicule.",
+      "start": 4.602,
+      "end": 5.692,
+      "words": [
+        [
+          "je",
+          4.602,
+          4.6945
+        ],
+        [
+          "lui",
+          4.6945,
+          4.8445
+        ],
+        [
+          "ai",
+          4.8445,
+          4.9445
+        ],
+        [
+          "prêté",
+          4.9445,
+          5.2245
+        ],
+        [
+          "mon",
+          5.2345,
+          5.3845
+        ],
+        [
+          "vélo",
+          5.3845,
+          5.692
+        ]
+      ],
+      "expression": {
+        "debut": "conversation",
+        "fin": "conversation",
+        "dose": 0
+      },
+      "repere_appui": {
+        "t": 5.3845,
+        "fin": 5.692,
+        "mot": "vélo",
+        "source": "mot"
+      },
+      "direction": {
+        "ton": "conversation",
+        "rythme": "coulé",
+        "entree": "enchaîné"
+      }
+    },
+    {
+      "i": 5,
+      "p": "I",
+      "name": "Inès",
+      "text": "D’accord. Et il le met dans quel coffre, là ?",
+      "jeu": "Un sourire à peine audible. Elle attend qu'il regarde.",
+      "start": 6.052,
+      "end": 7.722,
+      "words": [
+        [
+          "d'accord",
+          6.052,
+          6.4995
+        ],
+        [
+          "et",
+          6.5395,
+          6.6695
+        ],
+        [
+          "il",
+          6.6695,
+          6.7695
+        ],
+        [
+          "le",
+          6.7695,
+          6.8595
+        ],
+        [
+          "met",
+          6.8595,
+          6.9595
+        ],
+        [
+          "dans",
+          6.9595,
+          7.0795
+        ],
+        [
+          "quel",
+          7.0795,
+          7.2495
+        ],
+        [
+          "coffre",
+          7.2595,
+          7.5295
+        ],
+        [
+          "là",
+          7.5295,
+          7.722
+        ]
+      ],
+      "expression": {
+        "debut": "contenu",
+        "fin": "ironique",
+        "dose": 54,
+        "pivot": "Et"
+      },
+      "direction": {
+        "ton": "ironique",
+        "rythme": "coulé",
+        "entree": "attente"
+      }
+    },
+    {
+      "i": 6,
+      "p": "L",
+      "name": "Léo",
+      "text": "Quel coffre ?",
+      "jeu": "Léo vient de comprendre. Il se tourne vers la fenêtre.",
+      "start": 7.902,
+      "end": 8.402,
+      "words": [
+        [
+          "quel",
+          7.902,
+          8.0695
+        ],
+        [
+          "coffre",
+          8.0895,
+          8.402
+        ]
+      ],
+      "direction": {
+        "ton": "doute",
+        "rythme": "coulé",
+        "entree": "enchaîné"
+      }
+    },
+    {
+      "i": 7,
+      "p": "L",
+      "name": "Léo",
+      "text": "Max !",
+      "jeu": "Il appelle franchement depuis la fenêtre.",
+      "start": 9.042,
+      "end": 9.482,
+      "words": [
+        [
+          "max",
+          9.042,
+          9.482
+        ]
+      ],
+      "expression": {
+        "debut": "appel",
+        "fin": "appel",
+        "dose": 57.4
+      },
+      "direction": {
+        "ton": "appel",
+        "rythme": "coulé",
+        "entree": "enchaîné"
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+/* Core shares the existing palette, role colours and type scale. */
+#core-demo {background:var(--white);border-color:#9caf9e}
+#core-demo:hover,.core-heading button:hover {background:var(--t);color:var(--white)}
+#atelier .bloc-tete .ligne {min-width:0;gap:8px;flex-wrap:nowrap;flex:1}
+#atelier .bloc-tete select {max-width:155px}
+#atelier .bloc-tete .core-lang {font-size:13px;max-width:114px;padding:8px}
+#atelier [data-language="en"] .core-lang {background:var(--t);color:var(--white);border-color:var(--t)}
+.core-info,.core-settings {margin-top:12px;padding:13px 15px;border-radius:10px;background:#e3eee8}
+.core-info {font-size:14px;line-height:1.55}
+.core-short {display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;border-radius:10px;
+  margin:10px 0 3px;padding:11px 14px;background:#e3eee8}
+.core-short .champ {flex:0 1 147px;min-width:128px}
+.core-short .aide {flex:1 1 220px;margin:0;font-size:13px;line-height:1.45}
+#atelier .core-short select {font-size:14px;font-weight:600;color:var(--t);padding:7px 8px}
+.core-review summary {line-height:2.45}
+.core-review .aide {font-size:13px;margin-top:4px}
+.core-review .aide p {margin:5px 0}
+.core-review .core-alert {font-size:13px}
+.core-badge {display:inline-block;max-width:100%;margin:2px 5px 2px 0;line-height:1.45;
+  padding:4px 9px;border-radius:6px;font-weight:600;font-size:13px;background:#eee9dc}
+.core-aligned {background:#e3eee8}
+.core-estimated {background:#f6e6c9;color:#743d18}
+#atelier .controle-prise .enchaine {color:var(--white)}
+.core-settings {background:var(--white);border:1px solid #dbd1bd}
+.core-heading {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:9px;margin-bottom:12px}
+.core-heading strong {font:600 19px/1.1 var(--serif)}
+.core-heading .raccourci {font-size:13px}
+.core-casting {display:flex;align-items:flex-end;flex-wrap:wrap;gap:9px}
+.core-casting .champ {flex:1 1 196px}
+.core-casting button {min-height:41px}
+.core-settings .core-casting+.aide {margin:6px 0 13px}
+.core-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.core-grid .champ {font-size:13px}
+#atelier .core-grid :is(select,input:not([type=checkbox])) {padding:8px 7px;font-size:14px;width:100%}
+.core-settings .aide {margin:12px 0 0;font-size:13px}
+.core-alert {font-size:14px;line-height:1.4;color:var(--terre);margin-top:9px;font-weight:600}
+#atelier .core-settings button:focus-visible {outline:2px solid var(--t)}
+#atelier .core-mode .ouvrir-wav {display:none}
+#atelier .core-mode .note-legere {display:none}
+@media(max-width:1040px) {
+  .core-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px) {
+  #atelier .bloc-tete .ligne {flex-basis:220px}
+}
+@media(max-width:520px) {
+  #atelier .controle-prise select {flex-basis:100%}
+  .core-short .champ {flex:auto}
+  .core-grid {grid-template-columns:minmax(0,1fr)}
+  .core-info,.core-settings {padding:12px}
+  #atelier .bloc-tete .ligne {width:100%;flex-basis:100%}
+  #atelier .bloc-tete select {flex:1}
+  #atelier .bloc-tete .core-lang {flex:0 1 107px}
+}

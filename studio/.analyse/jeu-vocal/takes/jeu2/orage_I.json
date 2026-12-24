@@ -1,0 +1,10 @@
+{
+  "id": "orage_I",
+  "p": "I",
+  "scene": "jeu2",
+  "text": "Fais comme chez toi. Et surtout, touche pas à ça !",
+  "model": "qwen",
+  "ref": "portraits/essai_I_v1",
+  "sr": 24000,
+  "duration": 2.48
+}

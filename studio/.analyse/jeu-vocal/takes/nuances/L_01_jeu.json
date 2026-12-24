@@ -1,0 +1,14 @@
+{
+  "id": "L_01_jeu",
+  "p": "L",
+  "scene": "nuances",
+  "text": "Ne te retourne pas, mais je crois qu'il nous a vus.",
+  "model": "vox",
+  "ref": "portraits/essai_L_d1",
+  "sr": 48000,
+  "duration": 2.72,
+  "adapter": {
+    "run": "voix-fr",
+    "checkpoint": "best"
+  }
+}

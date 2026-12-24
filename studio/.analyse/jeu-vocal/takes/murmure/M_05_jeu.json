@@ -1,0 +1,14 @@
+{
+  "id": "M_05_jeu",
+  "p": "M",
+  "scene": "murmure",
+  "text": "Approche. Tu me promets de rien dire ?",
+  "model": "vox",
+  "ref": "age/mamie_07_v",
+  "sr": 48000,
+  "duration": 2.72,
+  "adapter": {
+    "run": "voix-fr",
+    "checkpoint": "best"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "title": "La prise",
+  "scene": "cuisine",
+  "context": "Inès cherche son téléphone pendant qu’elle parle à son frère.",
+  "personnages": {
+    "I": "Inès",
+    "L": "Léo",
+    "M": "Mamie"
+  },
+  "casting": {
+    "I": "jour",
+    "L": "proche",
+    "M": "malice"
+  },
+  "lines": [
+    {
+      "p": "I",
+      "text": "Attends… je trouve plus mon téléphone.",
+      "jeu": "Elle vérifie ses poches, inquiète.",
+      "rythme": "vif"
+    },
+    {
+      "p": "L",
+      "text": "Et là, tu me parles avec quoi ?",
+      "jeu": "Amusé, il lui laisse le temps de comprendre.",
+      "canal": "telephone",
+      "accent": "quoi",
+      "ton": "ironique"
+    },
+    {
+      "p": "I",
+      "text": "Ah oui. Bon, je te rappelle.",
+      "jeu": "Un peu honteuse, elle raccroche.",
+      "entree": "attente",
+      "gap": 0.58,
+      "ton": "retenue"
+    }
+  ]
+}

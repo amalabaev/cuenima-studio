@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Cuenima Studio · Listening room</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="sounds.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4q0-2 2-1l13 8q2 1 0 2L8 21q-2 1-2-1Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap mast">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" fill="#ff805f"/>
+          <path d="M8 19v3m6-9v15m6-20v24m6-17v10m6-8v5" stroke="#142338" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        Cuenima Studio
+      </div>
+      <span class="edition" id="edition"></span>
+      <a class="watch" id="watch" href="#film" hidden></a>
+      <div id="language" role="group" aria-label="Language">
+        <button type="button" lang="en" id="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" lang="fr" id="fr" aria-label="Français" aria-pressed="false">FR</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p><a href="reel/" id="reel">English video &amp; voice comparisons →</a></p>
+    <h1 id="title">One line, six readings.</h1>
+    <noscript>Enable JavaScript or <a href="audio/">open the recordings</a>. Activez JavaScript ou <a href="audio/" lang="fr">ouvrez les extraits</a>.</noscript>
+    <nav id="chapters"></nav>
+    <section class="deck" aria-labelledby="title">
+      <div class="card">
+        <div id="script"></div>
+        <svg aria-hidden="true" class="actor" viewBox="0 0 480 180" preserveAspectRatio="xMinYMax meet">
+          <path d="M-8 180V-8Q128-14 253 180" fill="#2a4056"/>
+          <path d="M-10 30Q93-22 203 180H-8Z" fill="#365671"/>
+          <path d="M107 115 89 173l58 18 10-77" fill="#b64f41"/>
+          <path d="M9 180q14-36 70-42l58 22 4 20" fill="#75d4be"/>
+          <path d="M20 181q36-61 112-17l50 16" fill="#4aa492"/>
+          <path d="M50 70q9-63 67-58 39 0 58 34l-7 19 24 22-21 6 8 12-17 2 12 7-8 17q-60-3-98-42" fill="#ff805f"/>
+          <path d="m97 76 37-31 41 1q-10-27-36-29-7-17-34-11-36 0-50 28-19 0-23 20-11 25 11 40-8 33 33 39l37-9" fill="#09192c"/>
+          <path d="M97 93Q70 84 86 70q16-10 23 15" fill="#fa7757"/>
+          <path d="M139 60q15-8 26-4M141 67q8 13 23 2" stroke="#142338" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M129 39q17 2 37-15 22-23-7-23-20-8-48 11" fill="#09192c"/>
+          <path d="m143 105 36-2-9 13" fill="#142338"/>
+          <circle cx="98" cy="96" r="7" fill="#ffd583"/>
+          <path d="m130 180-44-24-2-16 54 22 1 18" fill="#ffd583"/>
+          <g fill="none" stroke-width="7" stroke-linecap="round">
+            <path d="m211 80 17-19m-9 39 27-6m-30 26 21 11" stroke="#ffd583"/>
+            <path d="M260 54q46 33 9 90" stroke="#ff805f"/>
+            <path d="M285 31q72 50 12 132" stroke="#75d4be"/>
+          </g>
+        </svg>
+      </div>
+      <div class="mixer">
+        <div class="mixer-head">
+          <span id="count"></span>
+          <button type="button" id="sequence"></button>
+        </div>
+        <div id="takes"></div>
+        <small id="hint"></small>
+        <audio id="player" preload="none"></audio>
+      </div>
+    </section>
+    <p id="notice" role="alert"></p>
+    <div class="notes">
+      <div><h2 id="listen"></h2><p id="question"></p></div>
+      <div><h2 id="method"></h2><p id="detail"></p></div>
+    </div>
+    <section id="film" hidden>
+      <div><h2 id="film-title"></h2><p id="film-copy"></p></div>
+      <div id="screen"></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span><span id="offline"></span> · <a href="README.md#credits-and-reuse">Crédits / Credits</a></span>
+    <a id="studio" hidden></a>
+  </footer>
+</body>
+</html>

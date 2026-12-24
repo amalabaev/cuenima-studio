@@ -1,0 +1,14 @@
+{
+  "id": "M_01_jeu",
+  "p": "M",
+  "scene": "nuances",
+  "text": "Ne te retourne pas, mais je crois qu'il nous a vus.",
+  "model": "vox",
+  "ref": "age/mamie_07_v",
+  "sr": 48000,
+  "duration": 2.88,
+  "adapter": {
+    "run": "voix-fr",
+    "checkpoint": "best"
+  }
+}

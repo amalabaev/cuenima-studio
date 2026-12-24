@@ -1,0 +1,27 @@
+﻿1
+00:00:00,237 --> 00:00:01,387
+Inès · T’as donné ton vélo à Max ?
+
+2
+00:00:01,427 --> 00:00:02,512
+Léo · Je lui ai prêté mon vélo.
+
+3
+00:00:02,682 --> 00:00:04,502
+Inès · Ah. Et ta voiture aussi ?
+
+4
+00:00:04,602 --> 00:00:05,782
+Léo · Je lui ai prêté mon vélo.
+
+5
+00:00:06,052 --> 00:00:07,812
+Inès · D’accord. Et il le met dans quel coffre, là ?
+
+6
+00:00:07,902 --> 00:00:08,492
+Léo · Quel coffre ?
+
+7
+00:00:09,042 --> 00:00:09,572
+Léo · Max !

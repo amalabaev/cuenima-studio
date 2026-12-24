@@ -1,0 +1,22 @@
+# The Studio verifies byte-exact exports, including mixed line endings.
+* text=auto eol=lf
+*.wav binary
+*.mp3 binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.safetensors binary
+*.npz binary
+*.blend binary
+studio/** -text
+blender/extension/** -text
+core/** -text
+*.cmd -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+
+# Preserve the original validated archives, including final line breaks.
+blender/extension/** whitespace=cr-at-eol,blank-at-eol,space-before-tab,-blank-at-eof
+studio/** whitespace=cr-at-eol,blank-at-eol,space-before-tab,-blank-at-eof
+studio/output/Jeu-vocal/interface/audition.js whitespace=cr-at-eol,space-before-tab,-blank-at-eol
+# Keep the verbatim Creative Commons legal texts, including their final line breaks.
+LICENSES/*.txt -text whitespace=-blank-at-eof,space-before-tab,blank-at-eol,cr-at-eol
+core/LICENSES/*.txt -text whitespace=-blank-at-eof,space-before-tab,blank-at-eol,cr-at-eol

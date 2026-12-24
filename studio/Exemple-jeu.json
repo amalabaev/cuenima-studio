@@ -1,0 +1,51 @@
+{
+  "title": "Le gâteau de secours",
+  "scene": "cuisine",
+  "context": "Le gâteau doit rester une surprise. La porte de la cuisine vient de s’ouvrir.",
+  "personnages": {
+    "I": "Inès",
+    "L": "Léo",
+    "M": "Mamie"
+  },
+  "casting": {
+    "I": "jour",
+    "L": "proche",
+    "M": "malice"
+  },
+  "lines": [
+    {
+      "p": "I",
+      "text": "Chut, elle arrive. Cache le gâteau !",
+      "jeu": "Elle prévient son frère à mi-voix, puis elle s’affole.",
+      "ton": "confidence",
+      "expression": {
+        "debut": "secret",
+        "fin": "peur",
+        "pivot": "Cache",
+        "dose": 60
+      }
+    },
+    {
+      "p": "L",
+      "text": "Lequel des deux ?",
+      "jeu": "Il a une idée derrière la tête.",
+      "ton": "doute",
+      "gap": 0.16,
+      "expression": {
+        "debut": "complice",
+        "dose": 54
+      }
+    },
+    {
+      "p": "M",
+      "text": "Le mien, tu peux me le laisser.",
+      "jeu": "Elle a tout entendu. Elle laisse passer un silence et sourit.",
+      "ton": "sourire",
+      "gap": 0.78,
+      "expression": {
+        "debut": "sourire",
+        "dose": 61
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "rire_I",
+  "p": "I",
+  "scene": "jeu2",
+  "text": "On va pouvoir rentrer, alors.",
+  "model": "qwen",
+  "ref": "portraits/essai_I_v1",
+  "sr": 24000,
+  "duration": 2.24
+}

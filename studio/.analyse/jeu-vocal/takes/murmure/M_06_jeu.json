@@ -1,0 +1,14 @@
+{
+  "id": "M_06_jeu",
+  "p": "M",
+  "scene": "murmure",
+  "text": "Viens, je crois qu'elle nous a entendus.",
+  "model": "vox",
+  "ref": "age/mamie_07_v",
+  "sr": 48000,
+  "duration": 3.84,
+  "adapter": {
+    "run": "voix-fr",
+    "checkpoint": "best"
+  }
+}

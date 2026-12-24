@@ -1,0 +1,10 @@
+{
+  "id": "peine_M",
+  "p": "M",
+  "scene": "jeu2",
+  "text": "Bah oui, on a dit qu'on le ferait ensemble.",
+  "model": "qwen",
+  "ref": "age/mamie_07_v",
+  "sr": 24000,
+  "duration": 4.24
+}

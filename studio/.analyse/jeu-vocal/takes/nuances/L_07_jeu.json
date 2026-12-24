@@ -1,0 +1,14 @@
+{
+  "id": "L_07_jeu",
+  "p": "L",
+  "scene": "nuances",
+  "text": "Hé ! Attends ! T'as oublié tes clés !",
+  "model": "vox",
+  "ref": "portraits/essai_L_d1",
+  "sr": 48000,
+  "duration": 2.4,
+  "adapter": {
+    "run": "voix-fr",
+    "checkpoint": "best"
+  }
+}

@@ -1,0 +1,3 @@
+# Windows x64 / CPython 3.11. Voir LIRE-MOI.md avant toute installation.
+# sox==1.5.0  BSD-3-Clause
+sox @ https://files.pythonhosted.org/packages/3d/a2/d8e0d8fd7abf509ead4a2cb0fb24e5758b5330166bf9223d5cb9f98a7e8d/sox-1.5.0.tar.gz --hash=sha256:12c7be5bb1f548d891fe11e82c08cf5f1a1d74e225298f60082e5aeb2469ada0

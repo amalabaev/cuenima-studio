@@ -1,0 +1,10 @@
+{
+  "id": "joie_I",
+  "p": "I",
+  "scene": "jeu2",
+  "text": "J'avais jamais vu ça de ma vie.",
+  "model": "qwen",
+  "ref": "portraits/essai_I_v1",
+  "sr": 24000,
+  "duration": 2.48
+}

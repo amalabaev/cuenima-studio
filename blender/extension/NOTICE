@@ -1,0 +1,19 @@
+Cuenima Studio for Blender · 1.2.0
+Copyright 2026 Cuenima contributors
+
+All Python files in this extension are source code under GPL-3.0-or-later.
+The GNU GPL is in LICENSE. Keep the source, license and change notices
+together. Cuenima contributors adapted the original Petites scènes build
+on 2026-12-22. Changes include the identifier, operator prefix, UI labels,
+render prefix, registration guard, documentation and licensing notices.
+
+The papier/ directory (46 PNG files and the artwork catalog) is separate
+artwork, provided under CC BY 4.0 to the extent of the project's rights.
+Credit: Cuenima contributors — Cuenima Studio paper artwork.
+Source: original Petites scènes project, episode 14 character cutouts,
+Mamie's kitchen and seven season-one settings. Packed as a Blender
+asset catalog for this example. Preserve this credit, identify changes
+and link https://creativecommons.org/licenses/by/4.0/
+Full terms: CC-BY-4.0.txt. Cuenima trademarks and logos are reserved.
+No new license is imposed on a user's own render or dialogue. Credit the
+included artwork if you use it in a shared render.

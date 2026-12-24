@@ -1,0 +1,14 @@
+{
+  "id": "I_05_jeu",
+  "p": "I",
+  "scene": "nuances",
+  "text": "Je sais pas… J'aurais bien voulu lui dire au revoir, quand même.",
+  "model": "vox",
+  "ref": "portraits/essai_I_v1",
+  "sr": 48000,
+  "duration": 2.72,
+  "adapter": {
+    "run": "voix-fr",
+    "checkpoint": "best"
+  }
+}
